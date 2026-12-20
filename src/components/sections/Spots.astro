@@ -8,11 +8,11 @@ const rutaUrl = (ubicacion: string) => `https://www.google.com/maps/dir/?api=1&d
 <section id="spots">
   <div class="fl-inner">
     <div class="fl-kicker">SPOTS Y SKATEPARKS</div>
-    <h2 class="fl-title titulo">Dónde<br />andamos.</h2>
+    <h2 class="fl-title titulo">Dónde<br /> andamos.</h2>
     <div class="grid">
       <div class="mapa">
         <div class="mapa-marco"><iframe src={mapaUrl(spots[0].ubicacion)} title={`Mapa de ${spots[0].nombre}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <div class="mapa-pie"><span class="preview-nombre">{spots[0].nombre}</span><a class="ruta" href={rutaUrl(spots[0].ubicacion)} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a></div>
+        <div class="mapa-pie"><span class="preview-nombre">{spots[0].nombre}</span><span class="descripcion" aria-live="polite">{spots[0].descripcion}</span><a class="ruta" href={rutaUrl(spots[0].ubicacion)} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a></div>
       </div>
       <div class="cards">
         {
@@ -32,6 +32,7 @@ const rutaUrl = (ubicacion: string) => `https://www.google.com/maps/dir/?api=1&d
   const section = document.querySelector('#spots');
   const map = section?.querySelector<HTMLIFrameElement>('.mapa iframe');
   const name = section?.querySelector('.preview-nombre');
+  const description = section?.querySelector('.descripcion');
   const route = section?.querySelector<HTMLAnchorElement>('.ruta');
   const buttons = section?.querySelectorAll<HTMLButtonElement>('.selector');
 
@@ -41,6 +42,7 @@ const rutaUrl = (ubicacion: string) => `https://www.google.com/maps/dir/?api=1&d
     map.src = button.dataset.mapa || `https://maps.google.com/maps?q=${location}&z=16&output=embed`;
     map.title = `Mapa de ${button.dataset.nombre}`;
     name.textContent = button.dataset.nombre;
+    if (description) description.textContent = button.querySelector('.ideal')?.textContent ?? '';
     route.href = button.dataset.ruta || `https://www.google.com/maps/dir/?api=1&destination=${location}`;
     buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
   }));
@@ -106,9 +108,51 @@ const rutaUrl = (ubicacion: string) => `https://www.google.com/maps/dir/?api=1&d
     color: var(--muted);
     line-height: 1.55;
   }
+  .descripcion { display: none; }
+
   @media (max-width: 859px) {
+    .fl-inner { padding-block: 36px; }
+    h2.titulo { margin-bottom: 20px; }
+    .titulo br { display: none; }
     .grid {
       grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .cards {
+      grid-row: 1;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .card {
+      grid-column: span 2;
+      padding: 0;
+      min-height: 44px;
+      border-radius: 3px;
+    }
+    .card:nth-child(-n+2) { grid-column: span 3; }
+    .card[aria-pressed="true"] { background: var(--acc); }
+    .selector[aria-pressed="true"] .nombre { color: var(--accInk); }
+    .cabecera { justify-content: center; margin: 0; }
+    .nombre { font-size: 20px; }
+    .cabecera [aria-hidden], .ideal, .preview-nombre { display: none; }
+    .mapa-marco { aspect-ratio: auto; height: clamp(180px, 52vw, 280px); }
+    .mapa-pie { flex-wrap: wrap; gap: 12px; padding: 14px; }
+    .descripcion {
+      display: block;
+      flex: 1 1 200px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .ruta {
+      display: flex;
+      flex: 1 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      box-sizing: border-box;
     }
   }
 </style>
