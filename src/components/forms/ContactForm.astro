@@ -43,14 +43,14 @@ import { whatsappNumber } from '../../data/site';
 <style>
   .formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
   .encabezado { grid-column: 1 / -1; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .kicker { color: var(--acc); font: 10px var(--font-mono); letter-spacing: .12em; }
+  .kicker { color: var(--acc); font: .8125rem/1.5 var(--font-mono); letter-spacing: .12em; }
   h3 { margin: 10px 0 6px; font: 36px/1 var(--font-display); }
   h3 span { color: var(--acc); }
-  .encabezado p, .nota { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .encabezado p, .nota { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
   .campo { display: flex; flex-direction: column; gap: 9px; }
-  .campo span { font: 11px var(--font-mono); letter-spacing: .08em; color: var(--muted); }
+  .campo span { font: .875rem/1.5 var(--font-mono); letter-spacing: .025em; color: var(--muted); }
   .completo, .aviso, button, .nota { grid-column: 1 / -1; }
-  input, select, textarea { width: 100%; min-width: 0; min-height: 52px; padding: 14px; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 2px; color: var(--text); font: 14px var(--font-body); }
+  input, select, textarea { width: 100%; min-width: 0; min-height: 52px; padding: 14px; background: var(--bg); border: 1px solid #777; border-radius: 2px; color: var(--text); font: 1rem/1.55 var(--font-body); }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   textarea { resize: vertical; }
   select { color-scheme: dark; cursor: pointer; }
@@ -59,6 +59,6 @@ import { whatsappNumber } from '../../data/site';
   button:hover:not(:disabled) { filter: brightness(1.1); }
   button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   button:disabled { opacity: .55; cursor: not-allowed; }
-  .nota { font-size: 12px; margin-top: -6px; }
+  .nota { font-size: .875rem; line-height: 1.5; letter-spacing: .025em; margin-top: -6px; }
   @media (max-width: 639px) { .formulario { grid-template-columns: 1fr; } }
 </style>
