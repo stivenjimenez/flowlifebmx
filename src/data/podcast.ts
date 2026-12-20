@@ -30,7 +30,7 @@ export const podcast = {
     { nombre: 'Flow Life', propia: true },
     { nombre: 'Clant Crew' },
   ] as Credito[],
-  redes: [{ href: 'https://www.youtube.com/@Ruedelo_Podcast', label: '↗ YouTube — @Ruedelo_Podcast' }] as Red[],
+  redes: [{ href: 'https://www.youtube.com/@Ruedelo_Podcast', label: 'YouTube — @Ruedelo_Podcast' }] as Red[],
 };
 
 /**

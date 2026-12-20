@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from '@lucide/astro';
 import { riders } from '../../data/riders';
 import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
 ---
@@ -16,11 +17,11 @@ import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
             <div class="cuerpo">
               <div class="cabecera">
                 <span class="nombre">{rider.nombre}</span>
-                <span class="nivel">{rider.nivel}</span>
+                <span class="nivel">{rider.nivel}{rider.nivelFinal && <> <ArrowRight class="fl-arrow" size="1.15em" aria-hidden="true" /> {rider.nivelFinal}</>}</span>
               </div>
               <div class="progreso">
                 <span class="antes">{rider.antes}</span>
-                <span class="flecha">→</span>
+                <span class="flecha"><ArrowRight class="fl-arrow" size="1.15em" aria-hidden="true" /></span>
                 <span class="despues">{rider.despues}</span>
               </div>
               <p class="quote">“{rider.quote}”</p>

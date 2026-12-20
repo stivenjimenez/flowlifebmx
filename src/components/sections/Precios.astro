@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import { planes } from '../../data/planes';
 ---
 
@@ -18,10 +19,10 @@ import { planes } from '../../data/planes';
             <div class="unidad">POR CLASE</div>
             <ul class="incluye">
               {plan.incluye.map((item) => (
-                <li><span class="flecha" aria-hidden="true">↗</span>{item}</li>
+                <li><span class="flecha" aria-hidden="true"><ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></span>{item}</li>
               ))}
             </ul>
-            <a href="#contacto" class="btn">Reservar clase ↗</a>
+            <a href="#contacto" class="btn">Reservar clase <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a>
           </article>
         ))
       }

@@ -1,6 +1,5 @@
 ---
-import MenuIcon from "../../assets/icons/menu.svg";
-import CloseIcon from "../../assets/icons/close.svg";
+import { Menu, X } from '@lucide/astro';
 import { navLinks } from "../../data/site";
 ---
 
@@ -29,7 +28,7 @@ import { navLinks } from "../../data/site";
                 type="button"
                 aria-expanded="false"
                 aria-controls="menu-movil"
-                aria-label="Abrir menú"><span class="icono-menu"><MenuIcon width={20} height={20} aria-hidden="true" /></span><span class="icono-cerrar"><CloseIcon width={20} height={20} aria-hidden="true" /></span></button
+                aria-label="Abrir menú"><span class="icono-menu"><Menu size={20} aria-hidden="true" /></span><span class="icono-cerrar"><X size={20} aria-hidden="true" /></span></button
             >
         </nav>
     </div>

@@ -3,6 +3,7 @@ import type { ImageItem } from './images';
 export interface Rider {
   nombre: string;
   nivel: string;
+  nivelFinal?: string;
   antes: string;
   despues: string;
   quote: string;
@@ -12,7 +13,8 @@ export interface Rider {
 export const riders: Rider[] = [
   {
     nombre: 'NICO',
-    nivel: 'INICIAL → INTERMEDIO',
+    nivel: 'INICIAL',
+    nivelFinal: 'INTERMEDIO',
     antes: 'BUNNY HOP',
     despues: '180 A FAKIE',
     quote: 'Arrancó practicando bunny hop y en pocos meses ya estaba conectando 180 con fakie.',

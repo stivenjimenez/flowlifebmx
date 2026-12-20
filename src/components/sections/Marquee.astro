@@ -1,5 +1,5 @@
 ---
-import CloseIcon from "../../assets/icons/close.svg";
+import { X } from '@lucide/astro';
 const ITEMS = [
 	"PARK",
 	"STREET",
@@ -28,7 +28,7 @@ const COPIES = 3;
           {ITEMS.map((item) => (
             <Fragment>
               <span>{item}</span>
-              <span class="sep"><CloseIcon width={16} height={16} /></span>
+              <span class="sep"><X size={16} aria-hidden="true" /></span>
             </Fragment>
           ))}
         </div>

@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import { spots } from '../../data/spots';
 const mapaUrl = (ubicacion: string) => `https://maps.google.com/maps?q=${encodeURIComponent(ubicacion)}&z=16&output=embed`;
 const rutaUrl = (ubicacion: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ubicacion)}`;
@@ -11,13 +12,13 @@ const rutaUrl = (ubicacion: string) => `https://www.google.com/maps/dir/?api=1&d
     <div class="grid">
       <div class="mapa">
         <div class="mapa-marco"><iframe src={mapaUrl(spots[0].ubicacion)} title={`Mapa de ${spots[0].nombre}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <div class="mapa-pie"><span class="preview-nombre">{spots[0].nombre}</span><a class="ruta" href={rutaUrl(spots[0].ubicacion)} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR ↗</a></div>
+        <div class="mapa-pie"><span class="preview-nombre">{spots[0].nombre}</span><a class="ruta" href={rutaUrl(spots[0].ubicacion)} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a></div>
       </div>
       <div class="cards">
         {
           spots.map((spot, index) => (
             <button class="card selector" type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-ubicacion={spot.ubicacion} data-nombre={spot.nombre} data-mapa={spot.mapa} data-ruta={spot.ruta}>
-              <span class="cabecera"><span class="nombre">{spot.nombre}</span><span aria-hidden="true">↗</span></span>
+              <span class="cabecera"><span class="nombre">{spot.nombre}</span><span aria-hidden="true"><ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></span></span>
               <span class="ideal">{spot.descripcion}</span>
             </button>
           ))

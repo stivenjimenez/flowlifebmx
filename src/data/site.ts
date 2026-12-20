@@ -20,12 +20,12 @@ export const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : 
 export const socialLinks = [
 	{
 		href: "https://www.instagram.com/flowlifebm/",
-		label: "↗ Instagram — @flowlife.bmx",
+		label: "Instagram — @flowlife.bmx",
 	},
-	// { href: "#", label: "↗ TikTok — @flowlife.bmx" },
+	// { href: "#", label: "TikTok — @flowlife.bmx" },
 	{
 		href: "https://www.youtube.com/@Flowlifebm",
-		label: "↗ YouTube — Flow Life BMX",
+		label: "YouTube — Flow Life BMX",
 	},
-	// { href: "mailto:hola@flowlife.bmx", label: "✉ hola@flowlife.bmx" },
+	// { href: "mailto:hola@flowlife.bmx", label: "hola@flowlife.bmx" },
 ];

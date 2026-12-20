@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import { whatsappNumber } from '../../data/site';
 ---
 <form class="formulario" data-whatsapp={whatsappNumber}>
@@ -20,7 +21,7 @@ import { whatsappNumber } from '../../data/site';
   </label>
   <label class="campo completo"><span>¿QUÉ TE GUSTARÍA APRENDER?</span><textarea name="objetivo" rows="3" placeholder="Por ejemplo: ganar confianza, aprender trucos o mejorar mi técnica"></textarea></label>
   {!whatsappNumber && <p class="aviso">El contacto por WhatsApp aún no está disponible.</p>}
-  <button type="submit" disabled={!whatsappNumber}>Continuar a WhatsApp ↗</button>
+  <button type="submit" disabled={!whatsappNumber}>Continuar a WhatsApp <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></button>
   <p class="nota">Abriremos WhatsApp con tu mensaje listo para que lo revises y envíes. Allí podrás coordinar los detalles y el pago.</p>
 </form>
 

@@ -102,3 +102,8 @@ video {
 .fl-placeholder--sm .fl-placeholder-label {
   font-size: 11px;
 }
+
+.fl-arrow {
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}

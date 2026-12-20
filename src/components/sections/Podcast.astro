@@ -1,5 +1,5 @@
 ---
-import PlayIcon from "../../assets/icons/play.svg";
+import { ArrowRight, ArrowUpRight, Play } from '@lucide/astro';
 import { episodios, miniaturaEpisodio, podcast, urlEpisodio } from '../../data/podcast';
 ---
 
@@ -25,7 +25,7 @@ import { episodios, miniaturaEpisodio, podcast, urlEpisodio } from '../../data/p
           {
             podcast.redes.map((red) => (
               <a href={red.href} target="_blank" rel="noopener noreferrer">
-                {red.label}
+                <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /> {red.label}
               </a>
             ))
           }
@@ -35,14 +35,14 @@ import { episodios, miniaturaEpisodio, podcast, urlEpisodio } from '../../data/p
         <h2 class="fl-title titulo">Ruedelo<br />Podcast.</h2>
         <p class="bajada">El podcast del BMX freestyle de Medellín, hecho por los que ruedan.</p>
         {podcast.descripcion.map((parrafo) => <p class="texto">{parrafo}</p>)}
-        <a href={podcast.capitulos} class="cta" target="_blank" rel="noopener noreferrer">Ver todos los capítulos →</a>
+        <a href={podcast.capitulos} class="cta" target="_blank" rel="noopener noreferrer">Ver todos los capítulos <ArrowRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a>
       </div>
     </div>
 
     <div class="capitulos">
       <div class="capitulosCabecera">
         <h3 class="capitulosTitulo">Capítulos más vistos</h3>
-        <a href={podcast.capitulos} class="verTodos" target="_blank" rel="noopener noreferrer">Ver el canal →</a>
+        <a href={podcast.capitulos} class="verTodos" target="_blank" rel="noopener noreferrer">Ver el canal <ArrowRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a>
       </div>
       <div class="grid">
         {
@@ -64,13 +64,13 @@ import { episodios, miniaturaEpisodio, podcast, urlEpisodio } from '../../data/p
                 />
                 <span class="badge">{ep.episodio}</span>
                 <span class="play" aria-hidden="true">
-                  <PlayIcon width={14} height={14} aria-hidden="true" />
+                  <Play size={14} fill="currentColor" aria-hidden="true" />
                 </span>
               </div>
               <div class="info">
                 <h4 class="invitado">{ep.invitado}</h4>
                 <p class="episodioBajada">{ep.bajada}</p>
-                <span class="ver">Ver en YouTube →</span>
+                <span class="ver">Ver en YouTube <ArrowRight class="fl-arrow" size="1.15em" aria-hidden="true" /></span>
               </div>
             </a>
           ))
