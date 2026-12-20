@@ -36,6 +36,7 @@ export const siteName = "Flow Life BMX";
 export const ciudad = "Medellín";
 export const profe = {
 	nombre: "Sebastián Gómez",
+	instagram: "sebasgoomez",
 	profesiones: ["Psicólogo", "Profesor de BMX freestyle", "Rider de BMX"],
 };
 export const seo = {

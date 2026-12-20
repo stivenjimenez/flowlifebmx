@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { ArrowUpRight } from '@lucide/astro';
 import retrato from '../../assets/profe/retrato.jpg';
 import salto from '../../assets/profe/salto.jpg';
 import park from '../../assets/profe/park.jpg';
@@ -23,7 +24,10 @@ import { ciudad, profe } from '../../data/site';
     <div class="info">
       <div class="fl-kicker">EL PROFE</div>
       <h2 class="fl-title titulo">20 años arriba<br />de la bici<span>.</span></h2>
-      <div class="linea" aria-hidden="true"></div>
+      <a class="perfil" href={`https://www.instagram.com/${profe.instagram}/`} target="_blank" rel="noopener noreferrer">
+        Instagram · @{profe.instagram}
+        <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
       <p>En primer lugar, soy una persona profundamente humana. Soy psicólogo, profesor y rider de BMX Freestyle desde hace 20 años, con experiencias en escenarios nacionales e internacionales que en conjunto con la formación académica me han permitido comprender el desarrollo de un rider desde sus primeros pasos hasta el nivel profesional.</p>
       <p>Estas experiencias me llevaron a entender que el BMX es mucho más que hacer trucos: es una forma de expresarse, de ver el mundo y de vivir la vida. Por eso, en FlowLife buscamos ampliar la mirada sobre el entrenamiento y la competencia, valorando no solo los resultados, sino todo lo que se construye durante el proceso.</p>
       <div class="tags">
@@ -46,9 +50,19 @@ import { ciudad, profe } from '../../data/site';
   .experiencia { position: absolute; bottom: 0; right: 0; background: var(--acc); color: var(--accInk); padding: 20px 24px; display: flex; align-items: center; gap: 12px; }
   .experiencia strong { font: 64px/.85 var(--font-display); }
   .experiencia span { font: 11px/1.4 var(--font-mono); }
-  .titulo { margin-bottom: 24px; }
+  .titulo { margin-bottom: 10px; }
   .titulo span { color: var(--acc); }
-  .linea { width: 48px; height: 2px; background: var(--acc); margin-bottom: 24px; }
+  .perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-bottom: 12px;
+    font: 14px/1.5 var(--font-mono);
+    color: var(--acc);
+    text-decoration: none;
+  }
+  .perfil:hover, .perfil:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
   .info p { max-width: 65ch; font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0 0 18px; text-wrap: pretty; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
   .tags span { border: 1px solid var(--border-strong); padding: 7px 10px; font: 11px var(--font-mono); color: var(--text); }
