@@ -11,13 +11,19 @@ import { planes } from '../../data/planes';
       {
         planes.map((plan, index) => (
           <article class="card">
+            <label class="opcion">
+              <input type="radio" name="tarifa" checked={index === 0} aria-controls={`detalle-plan-${index}`} />
+              <span class="tipo">{plan.nombre.replace('CLASE ', '')}</span>
+              <span class="valor">{plan.precio}</span>
+              <span class="unidad">POR CLASE</span>
+            </label>
             <div class="encabezado">
               <h3 class="nombre">{plan.nombre}</h3>
               <span class="indice" aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(planes.length).padStart(2, '0')}</span>
             </div>
             <div class="precio">{plan.precio}</div>
             <div class="unidad">POR CLASE</div>
-            <ul class="incluye">
+            <ul class="incluye" id={`detalle-plan-${index}`}>
               {plan.incluye.map((item) => (
                 <li><span class="flecha" aria-hidden="true"><ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></span>{item}</li>
               ))}
@@ -45,5 +51,59 @@ import { planes } from '../../data/planes';
   .flecha { color: var(--acc); }
   .btn { text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.5; font-weight: 800; letter-spacing: .025em; text-transform: uppercase; padding: 15px; color: var(--text); border: 1px solid var(--border-strong); }
   .btn:hover { border-color: var(--acc); color: var(--acc); }
-  @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } .card { padding: 24px; } }
+  .opcion { display: none; }
+
+  @media (max-width: 650px) {
+    .fl-inner { padding-block: 36px; }
+    h2.titulo { margin-bottom: 22px; }
+    .grid {
+      gap: 0 10px;
+      background: var(--surface);
+      border-radius: 4px;
+    }
+    .card { display: contents; }
+    .encabezado, .precio, .card > .unidad { display: none; }
+    .opcion {
+      grid-row: 1;
+      position: relative;
+      display: grid;
+      gap: 4px;
+      text-align: center;
+      padding: 16px 4px;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .opcion input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .opcion:has(:checked) {
+      border-color: var(--acc);
+      background: var(--acc);
+      color: var(--accInk);
+    }
+    .opcion:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+    .tipo { font: 22px/1 var(--font-display); }
+    .valor { font: 40px/1 var(--font-display); }
+    .opcion .unidad { color: inherit; font-size: 11px; }
+    .card:not(:has(:checked)) :is(.incluye, .btn) { display: none; }
+    .incluye, .btn { grid-column: 1 / -1; }
+    .incluye {
+      margin: 10px 18px;
+      padding: 0;
+      border: 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .incluye li { gap: 8px; margin: 10px 0; }
+    .btn { margin: 0 18px 18px; padding: 12px; }
+  }
 </style>
