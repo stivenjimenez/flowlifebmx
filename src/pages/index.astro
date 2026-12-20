@@ -13,9 +13,11 @@ import Spots from '../components/sections/Spots.astro';
 import Contacto from '../components/sections/Contacto.astro';
 import Footer from '../components/sections/Footer.astro';
 import CtaFlotante from '../components/sections/CtaFlotante.astro';
+import { heroVideo } from '../data/videos';
 ---
 
 <Layout>
+  {heroVideo.poster && <link slot="head" rel="preload" as="image" href={heroVideo.poster} type="image/webp" fetchpriority="high" />}
   <Nav />
   <main>
     <Hero />

@@ -3,20 +3,21 @@ import { Image } from 'astro:assets';
 import retrato from '../../assets/profe/retrato.jpg';
 import salto from '../../assets/profe/salto.jpg';
 import park from '../../assets/profe/park.jpg';
+import { ciudad, profe } from '../../data/site';
 ---
 
 <section id="profe">
   <div class="fl-inner inner">
     <div class="media">
       <div class="foto retrato">
-        <Image src={retrato} alt="El profe con su bicicleta BMX" widths={[360, 600, 960, 1440]} sizes="(max-width: 750px) calc(100vw - 32px), (max-width: 1240px) 38vw, 463px" format="webp" quality="high" />
+        <Image src={retrato} alt={`${profe.nombre}, profe de BMX freestyle en ${ciudad}, con su bicicleta`} widths={[360, 600, 960, 1440]} sizes="(max-width: 750px) calc(100vw - 32px), (max-width: 1240px) 38vw, 463px" format="webp" quality="high" />
         <div class="experiencia"><strong>20</strong><span>AÑOS<br />EN BMX</span></div>
       </div>
       <div class="foto salto">
-        <Image src={salto} alt="El profe saltando con su BMX" widths={[240, 400, 640, 932]} sizes="(max-width: 750px) calc((100vw - 40px) / 2), (max-width: 1240px) 19vw, 228px" format="webp" quality="high" />
+        <Image src={salto} alt={`${profe.nombre} saltando con su BMX`} widths={[240, 400, 640, 932]} sizes="(max-width: 750px) calc((100vw - 40px) / 2), (max-width: 1240px) 19vw, 228px" format="webp" quality="high" />
       </div>
       <div class="foto park">
-        <Image src={park} alt="El profe haciendo un truco en un skatepark" widths={[240, 400, 640, 960]} sizes="(max-width: 750px) calc((100vw - 40px) / 2), (max-width: 1240px) 19vw, 228px" format="webp" quality="high" />
+        <Image src={park} alt={`${profe.nombre} haciendo un truco de BMX en un skatepark`} widths={[240, 400, 640, 960]} sizes="(max-width: 750px) calc((100vw - 40px) / 2), (max-width: 1240px) 19vw, 228px" format="webp" quality="high" />
       </div>
     </div>
     <div class="info">

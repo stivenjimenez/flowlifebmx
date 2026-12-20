@@ -1,29 +1,80 @@
 ---
+import { Play } from '@lucide/astro';
 import { galeriaVideos } from '../../data/videos';
-import Galeria, { type GaleriaItem } from '../islands/Galeria';
+
+interface Item {
+  alt: string;
+  ratio: string;
+  orden: number;
+  esVideo: boolean;
+  img: string;
+  href: string;
+  servicio: 'YouTube' | 'Instagram';
+  ocultoEnMovil?: boolean;
+}
 
 const publicaciones = [
-  { id: 'DV4G2xziPg8', indice: 5, orden: 2 },
-  { id: 'DTtmQPwDbW2', indice: 1, orden: 6 },
-  { id: 'Dfv5B98tFwY', indice: 1, orden: 9 },
-  { id: 'DOWhnrMjgRF', indice: 1, orden: 12 },
-  { id: 'DQEm_49jsqB', indice: 1, orden: 15 },
-  { id: 'DfBeIg0RSs1', indice: 1, orden: 3.5, video: true },
-  { id: 'DNZZYA4RQMb', indice: 1, orden: 10.5, video: true },
+  { id: 'DV4G2xziPg8', indice: 5, orden: 2, alt: 'Rider de BMX volando de lado con la bici en el aire sobre un cielo azul' },
+  { id: 'DTtmQPwDbW2', indice: 1, orden: 6, alt: 'Rider de BMX con casco negro rodando entre árboles y edificios de Medellín' },
+  { id: 'Dfv5B98tFwY', indice: 1, orden: 9, alt: 'Sesión nocturna de BMX en un skatepark de Medellín' },
+  { id: 'DOWhnrMjgRF', indice: 1, orden: 12, alt: 'Tres riders jóvenes de BMX con casco sonriendo en el skatepark' },
+  { id: 'DQEm_49jsqB', indice: 1, orden: 15, alt: 'Rider con casco verde levantando la rueda delantera en un truco de BMX' },
+  { id: 'DfBeIg0RSs1', indice: 1, orden: 3.5, alt: 'Caída de un rider de BMX junto a su bici en un bowl de concreto', video: true },
+  { id: 'DNZZYA4RQMb', indice: 1, orden: 10.5, alt: 'Andrés Giraldo volando con los brazos abiertos sobre su BMX en un bowl', video: true },
 ];
-const items: GaleriaItem[] = [
-  ...galeriaVideos.map((video, index) => ({ ...video, orden: [1, 3, 4, 5, 7, 8, 10, 11, 13, 14][index], esVideo: true, alt: video.title })),
-  ...publicaciones.map(({ id, indice, orden, video }) => ({
-    cat: '', label: `Publicación de Instagram ${id}`, ratio: '4/5', orden, esVideo: Boolean(video),
-    instagram: `https://www.instagram.com/p/${id}/?img_index=${indice}`,
-    src: `/galeria/${id}.webp`,
+
+const items: Item[] = [
+  ...galeriaVideos.map((video, index) => ({
+    alt: video.title,
+    ratio: '16/9',
+    orden: [1, 3, 4, 5, 7, 8, 10, 11, 13, 14][index],
+    esVideo: true,
+    img: video.poster!,
+    href: video.youtube,
+    servicio: 'YouTube' as const,
+    ocultoEnMovil: video.ocultoEnMovil,
+  })),
+  ...publicaciones.map(({ id, indice, orden, alt, video }) => ({
+    alt,
+    ratio: '4/5',
+    orden,
+    esVideo: Boolean(video),
+    img: `/galeria/${id}.webp`,
+    href: `https://www.instagram.com/p/${id}/?img_index=${indice}`,
+    servicio: 'Instagram' as const,
   })),
 ].sort((a, b) => a.orden - b.orden);
 ---
 
 <section id="galeria">
   <div class="fl-inner">
-    <Galeria client:visible items={items} />
+    <div class="encabezado">
+      <div>
+        <div class="fl-kicker">GALERÍA</div>
+        <h2 class="fl-title">Fotos y clips<br />de la comunidad.</h2>
+      </div>
+    </div>
+    <div class="grid">
+      {
+        items.map((g) => (
+          <a
+            class:list={['item', { video: g.servicio === 'YouTube', ocultoEnMovil: g.ocultoEnMovil }]}
+            style={`aspect-ratio:${g.ratio}`}
+            href={g.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img class="miniatura" src={g.img} alt={g.alt} loading="lazy" decoding="async" />
+            <span class="sr-only">{g.esVideo ? 'Ver video' : 'Ver publicación'} en {g.servicio} (abre en otra pestaña)</span>
+            {g.esVideo && (
+              <span class="play" aria-hidden="true">
+                <Play size={14} fill="currentColor" aria-hidden="true" />
+              </span>
+            )}
+          </a>
+        ))
+      }
+    </div>
   </div>
 </section>
 
@@ -31,5 +82,99 @@ const items: GaleriaItem[] = [
   section {
     border-bottom: 1px solid var(--border);
     background: var(--bg-alt);
+  }
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .grid {
+    columns: 4;
+    column-gap: 14px;
+  }
+  .item {
+    background: repeating-linear-gradient(135deg, #181818 0 14px, #131313 14px 28px);
+    border: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 14px;
+    break-inside: avoid;
+    border-radius: 3px;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+  .item:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: -3px;
+  }
+  .item:hover {
+    border-color: var(--acc);
+    transform: translateY(-3px);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .miniatura {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms ease;
+  }
+  .video .miniatura {
+    transform: scale(1.34);
+  }
+  .item:not(.video):hover .miniatura {
+    transform: scale(1.04);
+  }
+  .video:hover .miniatura {
+    transform: scale(1.39);
+  }
+  .play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      columns: 3;
+    }
+  }
+  @media (max-width: 600px) {
+    .grid {
+      columns: 2;
+      column-gap: 10px;
+    }
+    .item {
+      margin-bottom: 10px;
+    }
+    .ocultoEnMovil {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .item,
+    .miniatura {
+      transition: none;
+    }
   }
 </style>

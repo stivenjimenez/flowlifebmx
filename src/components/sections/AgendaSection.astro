@@ -1,11 +1,45 @@
 ---
-import { clases } from '../../data/clases';
-import Agenda from '../islands/Agenda';
+import { clases, type Clase } from '../../data/clases';
+
+const ESTADO_CLASS: Record<Clase['estado'], string> = {
+  Disponible: 'disponible',
+  'Pocos cupos': 'pocos',
+  Completo: 'completo',
+};
 ---
 
 <section id="agenda">
   <div class="fl-inner">
-    <Agenda client:visible clases={clases} />
+    <div class="encabezado">
+      <div>
+        <div class="fl-kicker">AGENDA DE CLASES</div>
+        <h2 class="fl-title">Esta semana<br />se anda.</h2>
+      </div>
+    </div>
+    <div class="lista">
+      {
+        clases.map((c) => (
+          <div class="clase">
+            <div>
+              <div class="dia">{c.dia}</div>
+              <div class="hora">{c.hora}</div>
+            </div>
+            <div>
+              <div class="lugar">{c.lugar}</div>
+            </div>
+            <div class="estado">
+              <div class:list={['estadoTexto', ESTADO_CLASS[c.estado]]}>● {c.estado}</div>
+            </div>
+            {c.estado === 'Completo' ? (
+              <span class="lleno">Completo</span>
+            ) : (
+              <a href="#contacto" class="reservar">Reservar</a>
+            )}
+          </div>
+        ))
+      }
+    </div>
+    <p class="nota">* Por lluvia, la clase se reprograma y el cupo no se pierde.</p>
   </div>
 </section>
 
@@ -13,5 +47,99 @@ import Agenda from '../islands/Agenda';
   section {
     border-bottom: 1px solid var(--border);
     background: var(--bg-alt);
+  }
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .clase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto auto;
+    gap: 24px;
+    align-items: center;
+  }
+  .clase:hover {
+    border-color: var(--border-strong);
+  }
+  .dia {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1;
+  }
+  .hora {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .lugar {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .estado {
+    text-align: right;
+  }
+  .estadoTexto {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .disponible {
+    color: var(--acc);
+  }
+  .pocos {
+    color: var(--warn);
+  }
+  .completo {
+    color: var(--muted-dim);
+  }
+  .reservar,
+  .lleno {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px 18px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .reservar {
+    background: var(--acc);
+    color: var(--accInk);
+    text-decoration: none;
+  }
+  .reservar:hover {
+    filter: brightness(1.1);
+  }
+  .lleno {
+    border: 1px solid var(--border);
+    color: var(--muted-dim);
+  }
+  .nota {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-dim);
+    margin: 24px 0 0;
+  }
+  @media (max-width: 859px) {
+    .clase {
+      grid-template-columns: 1fr auto;
+      gap: 14px 16px;
+    }
+    .reservar,
+    .lleno {
+      grid-column: 1 / -1;
+    }
   }
 </style>
