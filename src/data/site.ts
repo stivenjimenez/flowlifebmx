@@ -7,10 +7,11 @@ export const navLinks: NavLink[] = [
 	{ href: "#profe", label: "Profe" },
 	// { href: "#agenda", label: "Agenda" },
 	// { href: "#riders", label: "Riders" },
-	{ href: "#galeria", label: "Galería" },
 	{ href: "#precios", label: "Precios" },
+	{ href: "#contacto", label: "Reservar clase" },
 	{ href: "#spots", label: "Spots" },
 	// { href: "#podcast", label: "Podcast" },
+	{ href: "#galeria", label: "Galería" },
 ];
 
 // Número internacional sin + ni espacios.

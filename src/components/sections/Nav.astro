@@ -19,7 +19,7 @@ import { navLinks } from "../../data/site";
         </a>
         <nav class="nav">
             <div class="links">
-                {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+                {navLinks.filter((link) => link.href !== '#contacto').map((link) => <a href={link.href}>{link.label}</a>)}
             </div>
             <a href="#contacto" class="cta">Reservar clase</a>
             <button
@@ -36,7 +36,6 @@ import { navLinks } from "../../data/site";
 
 <div id="menu-movil" class="menuMovil">
     {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-    <a href="#contacto" class="reservar">Reservar clase</a>
 </div>
 
 <script>
@@ -153,6 +152,7 @@ import { navLinks } from "../../data/site";
         background: rgba(11, 11, 11, 0.97);
         backdrop-filter: blur(10px);
         flex-direction: column;
+        overflow-y: auto;
         gap: 4px;
         padding: 24px;
     }
@@ -164,8 +164,10 @@ import { navLinks } from "../../data/site";
         padding: 10px 8px;
         border-bottom: 1px solid var(--border);
     }
-    .menuMovil .reservar {
+    .menuMovil a[href="#contacto"] {
         color: var(--acc);
+    }
+    .menuMovil a:last-child {
         border-bottom: none;
     }
 
