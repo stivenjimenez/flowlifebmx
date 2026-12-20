@@ -1,14 +1,16 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import { whatsappNumber } from '../../data/site';
+const sheetsUrl = import.meta.env.PUBLIC_CONTACT_SHEETS_URL ??
+  'https://script.google.com/macros/s/AKfycbwrdACc0kQfSaxp2HwIpvDfI0svvkV3SnxPxg2YWUaMx4uU9YCaUE7STTINJAVR2c4/exec';
 ---
-<form class="formulario" data-whatsapp={whatsappNumber}>
+<form class="formulario" data-whatsapp={whatsappNumber} data-sheets={sheetsUrl}>
   <div class="encabezado">
     <span class="kicker">EMPECEMOS A RODAR</span>
     <h3>Cuéntanos de ti<span>.</span></h3>
     <p>Completa estos datos y coordinemos tu clase por WhatsApp.</p>
   </div>
-  <label class="campo completo"><span>NOMBRE *</span><input name="nombre" placeholder="Tu nombre" autocomplete="name" required pattern=".*\S.*" /></label>
+  <label class="campo completo"><span>NOMBRE *</span><input name="nombre" maxlength="120" placeholder="Tu nombre" autocomplete="name" required pattern=".*\S.*" /></label>
   <label class="campo"><span>NIVEL *</span>
     <select name="nivel" required>
       <option value="">Elegir…</option><option>Estoy empezando</option><option>Inicial</option><option>Intermedio</option><option>Avanzado</option>
@@ -19,22 +21,41 @@ import { whatsappNumber } from '../../data/site';
       <option value="">Elegir…</option><option>Individual</option><option>Grupal</option><option>Quiero asesoría</option>
     </select>
   </label>
-  <label class="campo completo"><span>¿QUÉ TE GUSTARÍA APRENDER?</span><textarea name="objetivo" rows="3" placeholder="Por ejemplo: ganar confianza, aprender trucos o mejorar mi técnica"></textarea></label>
+  <label class="campo completo"><span>¿QUÉ TE GUSTARÍA APRENDER?</span><textarea name="objetivo" maxlength="2000" rows="3" placeholder="Por ejemplo: ganar confianza, aprender trucos o mejorar mi técnica"></textarea></label>
   {!whatsappNumber && <p class="aviso">El contacto por WhatsApp aún no está disponible.</p>}
   <button type="submit" disabled={!whatsappNumber}>Continuar a WhatsApp <ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /></button>
-  <p class="nota">Abriremos WhatsApp con tu mensaje listo para que lo revises y envíes. Allí podrás coordinar los detalles y el pago.</p>
+  <p class="nota">{sheetsUrl && "Al continuar, registraremos tus datos para gestionar tu solicitud. "}Abriremos WhatsApp con tu mensaje listo para que lo revises y envíes. Allí podrás coordinar los detalles y el pago.</p>
 </form>
 
 <script>
   document.querySelectorAll<HTMLFormElement>('.formulario').forEach((form) => {
-    form.addEventListener('submit', (event) => {
+    let enviando = false;
+    window.addEventListener('pageshow', () => { enviando = false; });
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const number = form.dataset.whatsapp;
-      if (!number || !form.reportValidity()) return;
+      if (enviando || !number || !form.reportValidity()) return;
       const datos = new FormData(form);
       const nombre = String(datos.get('nombre') ?? '').trim();
       const objetivo = String(datos.get('objetivo') ?? '').trim();
       const mensaje = `¡Hola! Me interesa entrenar con FlowLife.\n\nNombre: ${nombre}\nNivel: ${datos.get('nivel')}\nTipo de clase: ${datos.get('clase')}${objetivo ? `\nObjetivo: ${objetivo}` : ''}\n\n¿Podemos coordinar los detalles?`;
+      const url = form.dataset.sheets;
+      if (url) {
+        enviando = true;
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            body: datos,
+            keepalive: true,
+            credentials: 'omit',
+            signal: AbortSignal.timeout(6000),
+          });
+          if (!response.ok || await response.text() !== 'ok') throw new Error();
+        } catch {
+          // WhatsApp sigue disponible si Sheets tarda o falla.
+          console.warn('No se pudo confirmar el registro en Google Sheets.');
+        }
+      }
       window.location.href = `https://wa.me/${number}?text=${encodeURIComponent(mensaje)}`;
     });
   });
