@@ -1,4 +1,14 @@
-<a href="#contacto" class="cta">Reservar clase</a>
+<a href="#contacto" class="cta" data-reserva-flotante>Reservar clase</a>
+
+<script>
+  const contacto = document.querySelector('#contacto');
+  const reserva = document.querySelector<HTMLElement>('[data-reserva-flotante]');
+  if (contacto && reserva) {
+    new IntersectionObserver(([entrada]) => {
+      reserva.hidden = entrada.isIntersecting;
+    }).observe(contacto);
+  }
+</script>
 
 <style>
   .cta {
@@ -19,5 +29,20 @@
   }
   .cta:hover {
     filter: brightness(1.1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cta {
+      animation: llamar-atencion 8s ease-in-out 2s infinite;
+    }
+    .cta:hover, .cta:focus, .cta:active {
+      animation: none;
+    }
+  }
+  @keyframes llamar-atencion {
+    0%, 7%, 100% { transform: none; }
+    1.4% { transform: translateX(-4px) rotate(-2deg); }
+    2.8% { transform: translateX(4px) rotate(2deg); }
+    4.2% { transform: translateX(-3px) rotate(-1deg); }
+    5.6% { transform: translateX(2px) rotate(1deg); }
   }
 </style>
