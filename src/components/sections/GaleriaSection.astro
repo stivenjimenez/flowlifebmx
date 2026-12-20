@@ -1,16 +1,14 @@
 ---
-import { Play } from '@lucide/astro';
+import { ArrowLeft, ArrowRight, Pause, Play } from '@lucide/astro';
 import { galeriaVideos } from '../../data/videos';
 
 interface Item {
   alt: string;
-  ratio: string;
   orden: number;
   esVideo: boolean;
   img: string;
   href: string;
   servicio: 'YouTube' | 'Instagram';
-  ocultoEnMovil?: boolean;
 }
 
 const publicaciones = [
@@ -26,17 +24,14 @@ const publicaciones = [
 const items: Item[] = [
   ...galeriaVideos.map((video, index) => ({
     alt: video.title,
-    ratio: '16/9',
     orden: [1, 3, 4, 5, 7, 8, 10, 11, 13, 14][index],
     esVideo: true,
     img: video.poster!,
     href: video.youtube,
     servicio: 'YouTube' as const,
-    ocultoEnMovil: video.ocultoEnMovil,
   })),
   ...publicaciones.map(({ id, indice, orden, alt, video }) => ({
     alt,
-    ratio: '4/5',
     orden,
     esVideo: Boolean(video),
     img: `/galeria/${id}.webp`,
@@ -46,27 +41,32 @@ const items: Item[] = [
 ].sort((a, b) => a.orden - b.orden);
 ---
 
-<section id="galeria">
+<section id="galeria" aria-labelledby="titulo-galeria" aria-roledescription="carrusel">
   <div class="fl-inner">
     <div class="encabezado">
-      <div>
-        <div class="fl-kicker">GALERÍA</div>
-        <h2 class="fl-title">Fotos y clips<br />de la comunidad.</h2>
+      <div class="fl-kicker">GALERÍA</div>
+      <div class="controles">
+        <button type="button" data-prev aria-label="Anterior"><ArrowLeft size={21} /></button>
+        <button type="button" data-pause aria-label="Pausar carrusel">
+          <Pause size={16} fill="currentColor" />
+          <Play size={16} fill="currentColor" />
+        </button>
+        <button type="button" data-next aria-label="Siguiente"><ArrowRight size={21} /></button>
       </div>
+      <h2 id="titulo-galeria" class="fl-title">Fotos y clips de la comunidad.</h2>
     </div>
-    <div class="grid">
+    <div class="pista">
       {
         items.map((g) => (
           <a
-            class:list={['item', { video: g.servicio === 'YouTube', ocultoEnMovil: g.ocultoEnMovil }]}
-            style={`aspect-ratio:${g.ratio}`}
+            class:list={['item', { horizontal: g.servicio === 'YouTube', vertical: g.servicio === 'Instagram' && g.esVideo }]}
             href={g.href}
             target="_blank"
             rel="noopener noreferrer"
           >
             <img class="miniatura" src={g.img} alt={g.alt} loading="lazy" decoding="async" />
             <span class="sr-only">{g.esVideo ? 'Ver video' : 'Ver publicación'} en {g.servicio} (abre en otra pestaña)</span>
-            {g.esVideo && (
+            {g.servicio === 'YouTube' && (
               <span class="play" aria-hidden="true">
                 <Play size={14} fill="currentColor" aria-hidden="true" />
               </span>
@@ -78,22 +78,101 @@ const items: Item[] = [
   </div>
 </section>
 
+<script>
+  const galeria = document.querySelector<HTMLElement>('#galeria')!;
+  const pista = galeria.querySelector<HTMLElement>('.pista')!;
+  const pausa = galeria.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
+  let pausado = movimientoReducido.matches;
+  let visible = false;
+  let temporizador: number | undefined;
+
+  function mover(sentido: number) {
+    const fin = pista.scrollWidth - pista.clientWidth;
+    const posicion = pista.scrollLeft;
+    const puntos = Array.from(pista.children, item =>
+      item.getBoundingClientRect().left - pista.getBoundingClientRect().left + posicion
+    );
+    const destino = sentido > 0
+      ? posicion >= fin - 1 ? 0 : puntos.find(x => x > posicion + 1) ?? fin
+      : posicion <= 1 ? fin : puntos.reverse().find(x => x < posicion - 1) ?? 0;
+    pista.scrollTo({ left: destino });
+  }
+
+  function actualizar() {
+    window.clearInterval(temporizador);
+    pausa.dataset.pausado = String(pausado);
+    pausa.setAttribute('aria-label', pausado ? 'Reanudar carrusel' : 'Pausar carrusel');
+    if (visible && !pausado && !document.hidden && !pista.matches(':focus-within')) {
+      temporizador = window.setInterval(() => mover(1), 3000);
+    }
+  }
+
+  pausa.addEventListener('click', () => {
+    pausado = !pausado;
+    actualizar();
+  });
+  galeria.querySelector('[data-prev]')!.addEventListener('click', () => mover(-1));
+  galeria.querySelector('[data-next]')!.addEventListener('click', () => mover(1));
+  pista.addEventListener('focusin', actualizar);
+  pista.addEventListener('focusout', () => requestAnimationFrame(actualizar));
+  pista.addEventListener('scrollend', actualizar);
+  document.addEventListener('visibilitychange', actualizar);
+  movimientoReducido.addEventListener('change', () => {
+    pausado = movimientoReducido.matches;
+    actualizar();
+  });
+  new IntersectionObserver(([entrada]) => {
+    visible = entrada.isIntersecting && entrada.intersectionRatio >= 0.1;
+    actualizar();
+  }, { threshold: 0.1 }).observe(pista);
+</script>
+
 <style>
   section {
     border-bottom: 1px solid var(--border);
     background: var(--bg-alt);
   }
+  .fl-inner { padding-block: clamp(36px, 5vw, 64px); }
   .encabezado {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px 20px;
+    margin-bottom: 24px;
   }
-  .grid {
-    columns: 4;
-    column-gap: 14px;
+  .fl-kicker { margin: 0; }
+  .controles {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    gap: 8px;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  button:hover, button:focus-visible {
+    color: var(--accInk);
+    background: var(--acc);
+  }
+  [data-pause]:not([data-pausado="true"]) :global(svg:last-child),
+  [data-pausado="true"] :global(svg:first-child) { display: none; }
+  .pista {
+    display: flex;
+    height: min(46vw, 224px);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
   }
   .item {
     background: repeating-linear-gradient(135deg, #181818 0 14px, #131313 14px 28px);
@@ -102,11 +181,12 @@ const items: Item[] = [
     display: flex;
     align-items: flex-end;
     overflow: hidden;
-    width: 100%;
-    margin-bottom: 14px;
-    break-inside: avoid;
+    flex: none;
+    height: 100%;
+    aspect-ratio: 1;
+    scroll-snap-align: start;
     border-radius: 3px;
-    transition: border-color 180ms ease, transform 180ms ease;
+    transition: border-color 180ms ease;
   }
   .item:focus-visible {
     outline: 2px solid var(--acc);
@@ -114,7 +194,6 @@ const items: Item[] = [
   }
   .item:hover {
     border-color: var(--acc);
-    transform: translateY(-3px);
   }
   .sr-only {
     position: absolute;
@@ -132,19 +211,13 @@ const items: Item[] = [
     object-fit: cover;
     transition: transform 250ms ease;
   }
-  .video .miniatura {
-    transform: scale(1.34);
-  }
-  .item:not(.video):hover .miniatura {
-    transform: scale(1.04);
-  }
-  .video:hover .miniatura {
-    transform: scale(1.39);
-  }
+  .horizontal { aspect-ratio: 16 / 9; }
+  .vertical { aspect-ratio: 9 / 16; }
+  .item:hover .miniatura { transform: scale(1.025); }
   .play {
     position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
+    left: 10px;
+    bottom: 10px;
     width: 42px;
     height: 42px;
     display: grid;
@@ -155,23 +228,14 @@ const items: Item[] = [
     color: white;
   }
   @media (max-width: 900px) {
-    .grid {
-      columns: 3;
-    }
+    .controles { grid-row: 1; }
+    .fl-title { grid-column: 1 / -1; }
   }
   @media (max-width: 600px) {
-    .grid {
-      columns: 2;
-      column-gap: 10px;
-    }
-    .item {
-      margin-bottom: 10px;
-    }
-    .ocultoEnMovil {
-      display: none;
-    }
+    .pista { gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .pista { scroll-behavior: auto; }
     .item,
     .miniatura {
       transition: none;

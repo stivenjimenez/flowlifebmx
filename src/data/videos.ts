@@ -18,11 +18,8 @@ export interface GaleriaVideo extends VideoItem {
   cat: string;
   ratio: string; // aspect-ratio CSS, ej. "4/3"
   orden: number; // posición en la grilla combinada con las fotos
-  ocultoEnMovil?: boolean;
 }
 
-// Se ocultan en móvil para que la grilla de 2 columnas no quede tan larga.
-const ocultosEnMovil = ['IKEEv-lLFi8', '6NSYXm5-09g'];
 
 // Títulos tomados de YouTube; se usan como texto alternativo de las miniaturas.
 const videosProfe = [
@@ -46,5 +43,4 @@ export const galeriaVideos: GaleriaVideo[] = videosProfe.map(({ id, title }, ind
   label: `Video: ${title}`,
   youtube: `https://www.youtube.com/watch?v=${id}`,
   poster: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-  ocultoEnMovil: ocultosEnMovil.includes(id),
 }));
