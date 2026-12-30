@@ -1,7 +1,6 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import { heroVideo } from '../../data/videos';
-import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
 ---
 
 <section id="inicio">
@@ -17,16 +16,18 @@ import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
       </div>
     </div>
     <div class="media">
-      <MediaPlaceholder label={heroVideo.label} src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} esVideo loop />
+      <video poster={heroVideo.poster} aria-label={heroVideo.title} preload="none" loop muted playsinline>
+        <source src={heroVideo.mobile} media="(max-width: 859px)" type="video/mp4" />
+        <source src={heroVideo.src} type="video/mp4" />
+      </video>
     </div>
   </div>
 </section>
 
 <script>
-  const video = document.querySelector<HTMLVideoElement>('#inicio video[autoplay]');
+  const video = document.querySelector<HTMLVideoElement>('#inicio video');
   if (video && 'IntersectionObserver' in window) {
-    // Sin JavaScript se conserva el autoplay nativo.
-    video.autoplay = false;
+    // El póster se carga primero. El MP4 se solicita al entrar en pantalla.
     let visible = false;
     const updatePlayback = () => {
       if (!visible || document.hidden) {
@@ -138,12 +139,9 @@ import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
     justify-content: center;
     padding-bottom: clamp(40px, 6vw, 72px);
   }
-  .media :global(.fl-placeholder) {
-    height: 560px;
-    border-bottom: none;
-    padding: 24px;
-  }
-  .media :global(video) {
+  .media video {
+    width: 100%;
+    object-fit: cover;
     height: 560px;
     border-radius: 3px;
   }
@@ -155,8 +153,7 @@ import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
     .media {
       padding-bottom: clamp(40px, 6vw, 72px);
     }
-    .media :global(.fl-placeholder),
-    .media :global(video) {
+    .media video {
       height: 420px;
     }
   }

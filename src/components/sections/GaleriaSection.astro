@@ -199,6 +199,8 @@ const items: Item[] = [
   [data-pause]:not([data-pausado="true"]) :global(svg:last-child),
   [data-pausado="true"] :global(svg:first-child) { display: none; }
   .pista {
+    /* La altura explícita reserva el espacio incluso antes de pintar las tarjetas. */
+    content-visibility: auto;
     display: flex;
     height: min(46vw, 224px);
     gap: 14px;

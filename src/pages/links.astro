@@ -1,7 +1,7 @@
 ---
 import Fonts from "../components/Fonts.astro";
 import Confetti from "../components/Confetti.astro";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import park from "../assets/profe/park.jpg";
 import retrato from "../assets/profe/retrato.jpg";
 import LinkIcon from "../components/LinkIcon.astro";
@@ -21,6 +21,11 @@ const links = [
   ["podcast", podcast.nombre, "Historias del BMX local", podcast.canal],
   ["gallery", "Galería", "Fotos de la comunidad", "/#galeria"],
 ] as const;
+
+// En escritorio la foto cubre una columna alta con object-fit: cover.
+const photoWidths = [360, 400, 528, 640, 720, 800, 960, 1100, 1440];
+const photoSizes = "(max-width: 560px) calc(100vw - 32px), (max-width: 800px) 528px, 960px";
+const photoAvif = await getImage({ src: park, widths: photoWidths, sizes: photoSizes, format: "avif", quality: 60 });
 
 const canonical = new URL("/links", Astro.site);
 const imageUrl = new URL("/og-links.jpg", Astro.site);
@@ -62,18 +67,23 @@ const description = "Reserva tu clase de BMX freestyle con Sebas, descubre dónd
         <img class="logo" src="/logo_bmx_vector.svg" alt="" width="84" height="84" />
         <h1>Flow Life <em>BMX</em></h1>
         <p>Freestyle <b aria-hidden="true">✦</b> Medellín, CO</p>
-        <Image
-          class="photo"
-          src={park}
-          widths={[400, 600, 800, 1100, 1600]}
-          sizes="(max-width: 560px) 100vw, (max-width: 800px) 528px, 960px"
-          alt="Rider de BMX en el aire sobre el skatepark de Medellín"
-          priority
-        />
+        <picture style="display: contents">
+          <source type="image/avif" srcset={photoAvif.srcSet.attribute} sizes={photoSizes} />
+          <Image
+            class="photo"
+            src={park}
+            widths={photoWidths}
+            sizes={photoSizes}
+            format="webp"
+            quality="high"
+            alt="Rider de BMX en el aire sobre el skatepark de Medellín"
+            priority
+          />
+        </picture>
       </header>
       <section aria-label="Enlaces de Flow Life BMX">
         {links.map(([icon, label, detail, href]) => (
-          <a class:list={["row", { "reserva-animada": icon === "whatsapp" }]} href={href} data-astro-prefetch={href.startsWith("/") ? "viewport" : undefined}>
+          <a class:list={["row", { "reserva-animada": icon === "whatsapp" }]} href={href} data-astro-prefetch={href.startsWith("/") ? "hover" : undefined}>
             <i>
               {icon === "portrait" ? (
                 <Image src={retrato} width={32} height={32} densities={[1, 2]} alt="" />

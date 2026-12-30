@@ -6,11 +6,11 @@ export interface VideoItem {
   label: string; // texto del placeholder mientras no hay src
 }
 
-export const heroVideo: VideoItem = {
+export const heroVideo = {
   src: '/hero.mp4',
+  mobile: '/hero-mobile.mp4',
   poster: '/hero-poster.webp',
   title: 'Profe andando en skatepark',
-  label: '[ video loop: profe andando\nen skatepark ]',
 };
 
 export interface GaleriaVideo extends VideoItem {
