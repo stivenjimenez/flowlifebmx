@@ -46,16 +46,16 @@ const items: Item[] = [
     <div class="encabezado">
       <div class="fl-kicker">GALERÍA</div>
       <div class="controles">
-        <button type="button" data-prev aria-label="Anterior"><ArrowLeft size={21} /></button>
-        <button type="button" data-pause aria-label="Pausar carrusel">
+        <button type="button" data-prev aria-controls="pista-galeria" aria-label="Anterior"><ArrowLeft size={21} /></button>
+        <button type="button" data-pause aria-controls="pista-galeria" aria-label="Pausar carrusel">
           <Pause size={16} fill="currentColor" />
           <Play size={16} fill="currentColor" />
         </button>
-        <button type="button" data-next aria-label="Siguiente"><ArrowRight size={21} /></button>
+        <button type="button" data-next aria-controls="pista-galeria" aria-label="Siguiente"><ArrowRight size={21} /></button>
       </div>
       <h2 id="titulo-galeria" class="fl-title">Fotos y clips de la comunidad.</h2>
     </div>
-    <div class="pista">
+    <div class="pista" id="pista-galeria">
       {
         items.map((g) => (
           <a
@@ -85,6 +85,7 @@ const items: Item[] = [
   const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
   let pausado = movimientoReducido.matches;
   let visible = false;
+  let tocando = false;
   let temporizador: number | undefined;
 
   function mover(sentido: number) {
@@ -99,13 +100,17 @@ const items: Item[] = [
     pista.scrollTo({ left: destino });
   }
 
+  function programarAvance() {
+    window.clearTimeout(temporizador);
+    if (visible && !pausado && !tocando && !document.hidden && !pista.matches(':focus-within')) {
+      temporizador = window.setTimeout(() => mover(1), 3000);
+    }
+  }
+
   function actualizar() {
-    window.clearInterval(temporizador);
     pausa.dataset.pausado = String(pausado);
     pausa.setAttribute('aria-label', pausado ? 'Reanudar carrusel' : 'Pausar carrusel');
-    if (visible && !pausado && !document.hidden && !pista.matches(':focus-within')) {
-      temporizador = window.setInterval(() => mover(1), 3000);
-    }
+    programarAvance();
   }
 
   pausa.addEventListener('click', () => {
@@ -114,17 +119,44 @@ const items: Item[] = [
   });
   galeria.querySelector('[data-prev]')!.addEventListener('click', () => mover(-1));
   galeria.querySelector('[data-next]')!.addEventListener('click', () => mover(1));
-  pista.addEventListener('focusin', actualizar);
-  pista.addEventListener('focusout', () => requestAnimationFrame(actualizar));
-  pista.addEventListener('scrollend', actualizar);
-  document.addEventListener('visibilitychange', actualizar);
+  pista.addEventListener('keydown', (evento) => {
+    if (evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    const actual = evento.target;
+    if (!(actual instanceof HTMLAnchorElement)) return;
+    let destino: Element | null;
+    switch (evento.key) {
+      case 'ArrowRight': destino = actual.nextElementSibling ?? pista.firstElementChild; break;
+      case 'ArrowLeft': destino = actual.previousElementSibling ?? pista.lastElementChild; break;
+      case 'Home': destino = pista.firstElementChild; break;
+      case 'End': destino = pista.lastElementChild; break;
+      default: return;
+    }
+    if (destino instanceof HTMLAnchorElement) {
+      evento.preventDefault();
+      destino.focus({ preventScroll: true });
+      destino.scrollIntoView({ block: 'nearest', inline: 'start' });
+    }
+  });
+  function registrarToque(evento: TouchEvent) {
+    tocando = evento.touches.length > 0;
+    programarAvance();
+  }
+  galeria.addEventListener('touchstart', registrarToque, { passive: true });
+  galeria.addEventListener('touchend', registrarToque, { passive: true });
+  galeria.addEventListener('touchcancel', registrarToque, { passive: true });
+  // La inercia puede continuar después de levantar el dedo.
+  pista.addEventListener('scroll', programarAvance, { passive: true });
+  pista.addEventListener('focusin', programarAvance);
+  pista.addEventListener('focusout', () => requestAnimationFrame(programarAvance));
+  document.addEventListener('visibilitychange', programarAvance);
   movimientoReducido.addEventListener('change', () => {
     pausado = movimientoReducido.matches;
     actualizar();
   });
+  actualizar();
   new IntersectionObserver(([entrada]) => {
     visible = entrada.isIntersecting && entrada.intersectionRatio >= 0.1;
-    actualizar();
+    programarAvance();
   }, { threshold: 0.1 }).observe(pista);
 </script>
 
@@ -151,8 +183,9 @@ const items: Item[] = [
   button {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    touch-action: manipulation;
     background: transparent;
     color: var(--text);
     border: 1px solid var(--border);
@@ -170,6 +203,7 @@ const items: Item[] = [
     height: min(46vw, 224px);
     gap: 14px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -230,6 +264,9 @@ const items: Item[] = [
   @media (max-width: 900px) {
     .controles { grid-row: 1; }
     .fl-title { grid-column: 1 / -1; }
+  }
+  @media (any-pointer: coarse) {
+    .item { scroll-snap-stop: always; }
   }
   @media (max-width: 600px) {
     .pista { gap: 10px; }

@@ -10,7 +10,8 @@
 
 <style>
   footer {
-    padding: 40px 24px;
+    /* Espacio para el botón flotante al llegar al final. */
+    padding: 40px max(24px, env(safe-area-inset-right)) 88px max(24px, env(safe-area-inset-left));
   }
   .inner {
     max-width: 1240px;

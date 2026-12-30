@@ -3,11 +3,28 @@ import "../../styles/reserva.css";
 ---
 <a href="#contacto" class="cta reserva-animada" data-reserva-flotante>Reservar clase</a>
 
+<script>
+  const reserva = document.querySelector<HTMLElement>('[data-reserva-flotante]');
+  const formulario = document.querySelector('#contacto form');
+  if (reserva && formulario && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      reserva.hidden = entries[entries.length - 1].isIntersecting;
+    });
+    observer.observe(formulario);
+  }
+</script>
+
 <style>
+  .cta:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .cta {
+    --margen: 24px;
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: calc(var(--margen) + env(safe-area-inset-bottom, 0px));
+    right: calc(var(--margen) + env(safe-area-inset-right, 0px));
     z-index: 60;
     background: var(--acc);
     color: var(--accInk);
@@ -22,8 +39,7 @@ import "../../styles/reserva.css";
   }
   @media (max-width: 859px) {
     .cta {
-      right: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
+      --margen: 12px;
       padding: 14px;
       font-size: 11px;
     }

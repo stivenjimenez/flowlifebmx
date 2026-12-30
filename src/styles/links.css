@@ -13,7 +13,11 @@ main {
   max-width: 1120px;
   min-height: 100svh;
   margin: auto;
-  padding: 36px;
+  --gutter: 36px;
+  padding: max(var(--gutter), env(safe-area-inset-top))
+    max(var(--gutter), env(safe-area-inset-right))
+    max(32px, var(--gutter), env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-left));
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6%;
@@ -127,7 +131,8 @@ small { font-size: 12px; opacity: .78; margin-top: 3px; }
   main {
     display: block;
     max-width: 560px;
-    padding: 18px 16px 32px;
+    --gutter: 16px;
+    padding-top: max(18px, env(safe-area-inset-top));
   }
   header p { font-size: 11px; letter-spacing: 1px; margin-bottom: 15px; }
   .photo {

@@ -29,6 +29,19 @@ const sheetsUrl = import.meta.env.PUBLIC_CONTACT_SHEETS_URL ??
 
 <script>
   document.querySelectorAll<HTMLFormElement>('.formulario').forEach((form) => {
+    const objetivo = form.querySelector<HTMLTextAreaElement>('textarea[name="objetivo"]');
+    if (objetivo && !CSS.supports('field-sizing', 'content')) {
+      const ajustarAltura = () => {
+        objetivo.style.height = 'auto';
+        const bordes = objetivo.offsetHeight - objetivo.clientHeight;
+        objetivo.style.height = `${objetivo.scrollHeight + bordes}px`;
+      };
+      objetivo.addEventListener('input', ajustarAltura);
+      window.addEventListener('resize', ajustarAltura);
+      window.addEventListener('pageshow', ajustarAltura);
+      ajustarAltura();
+    }
+
     let enviando = false;
     window.addEventListener('pageshow', () => { enviando = false; });
     form.addEventListener('submit', async (event) => {
@@ -73,7 +86,13 @@ const sheetsUrl = import.meta.env.PUBLIC_CONTACT_SHEETS_URL ??
   .completo, .aviso, button, .nota { grid-column: 1 / -1; }
   input, select, textarea { width: 100%; min-width: 0; min-height: 52px; padding: 14px; background: var(--bg); border: 1px solid #777; border-radius: 2px; color: var(--text); font: 1rem/1.55 var(--font-body); }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-  textarea { resize: vertical; }
+  textarea {
+    field-sizing: content;
+    min-height: calc(3lh + 30px);
+    max-height: 18rem;
+    overflow-y: auto;
+    resize: vertical;
+  }
   select { color-scheme: dark; cursor: pointer; }
   .aviso { margin: 0; color: var(--muted); font: 12px/1.5 var(--font-mono); }
   button { padding: 17px; border: 0; border-radius: 3px; background: var(--acc); color: var(--accInk); font: 800 13px var(--font-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
