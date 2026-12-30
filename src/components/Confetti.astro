@@ -1,0 +1,42 @@
+<script is:inline>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#c6ff00", "#fff", "#c6ff00", "#ffb020", "#45dfff", "#ff6196"];
+    const count = Math.min(165, Math.round(innerWidth / 11) + 44);
+    const layer = document.createElement("div");
+    layer.setAttribute("aria-hidden", "true");
+    layer.dataset.confetti = "";
+    layer.style.cssText = "position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999";
+    document.body.append(layer);
+
+    const animations = Array.from({ length: count }, (_, index) => {
+      const piece = document.createElement("div");
+      const size = 5 + Math.random() * 5;
+      piece.style.cssText = `
+        position:absolute;top:-24px;left:${Math.random() * 100}%;
+        width:${size}px;height:${size * 1.65}px;
+        background:${colors[index % colors.length]};border-radius:1px`;
+      layer.append(piece);
+
+      const drift = Math.random() * 160 - 80;
+      const spin = (Math.random() > .5 ? 1 : -1) * (360 + Math.random() * 720);
+      const phase = Math.random() * Math.PI * 2;
+      const frames = Array.from({ length: 33 }, (_, step) => {
+        const t = step / 32;
+        const x = drift * t + Math.sin(phase + t * 12) * 32;
+        const y = 110 * t * (.6 + .4 * t);
+        return {
+          transform: `translate3d(${x}px, ${y}vh, 0) rotate(${spin * t}deg) rotateX(${phase + t * 22}rad)`,
+          opacity: Math.min(1, (1 - t) * 6)
+        };
+      });
+      return piece.animate(frames, {
+        delay: 200 + Math.random() * 950,
+        duration: 2100 + Math.random() * 1700,
+        easing: "linear",
+      }).finished;
+    });
+    Promise.allSettled(animations).then(() => layer.remove());
+  })();
+</script>
