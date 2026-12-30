@@ -34,3 +34,22 @@ import { heroVideo } from '../data/videos';
   <Footer />
   <CtaFlotante />
 </Layout>
+
+<script>
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    // Solo animamos la primera entrada desde abajo, sin afectar enlaces directos ni el scroll de vuelta.
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (!isIntersecting && boundingClientRect.top >= window.innerHeight) {
+          target.classList.add('fl-pendiente');
+          continue;
+        }
+        observer.unobserve(target);
+        target.classList.replace('fl-pendiente', 'fl-entrada');
+      }
+    });
+
+    document.querySelectorAll('#profe .foto, main section:not(#inicio) .fl-title, #precios .grid, #contacto .tarjeta')
+      .forEach((element) => observer.observe(element));
+  }
+</script>
