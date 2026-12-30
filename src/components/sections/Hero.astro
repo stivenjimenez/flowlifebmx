@@ -16,7 +16,7 @@ import { heroVideo } from '../../data/videos';
       </div>
     </div>
     <div class="media">
-      <video poster={heroVideo.poster} aria-label={heroVideo.title} preload="none" loop muted playsinline>
+      <video poster={heroVideo.poster} aria-label={heroVideo.title} preload="none" controls loop muted playsinline>
         <source src={heroVideo.mobile} media="(max-width: 859px)" type="video/mp4" />
         <source src={heroVideo.src} type="video/mp4" />
       </video>
@@ -30,22 +30,23 @@ import { heroVideo } from '../../data/videos';
     // El póster se carga primero. El MP4 se solicita al entrar en pantalla.
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
+    let pausaManual = false;
     const updatePlayback = () => {
       if (!visible || document.hidden) {
         video.pause();
-      } else if (!reducedMotion.matches && video.paused) {
-        // El navegador puede bloquear la reproducción automática.
-        video.play().catch(() => {});
+      } else if (!reducedMotion.matches && !pausaManual && video.paused) {
+        video.play().catch(() => {}); // Los controles siguen disponibles si se bloquea el autoplay.
       }
     };
 
-    const applyPreference = () => {
-      video.controls = reducedMotion.matches;
+    video.addEventListener('pause', () => {
+      if (visible && !document.hidden && !reducedMotion.matches) pausaManual = true;
+    });
+    video.addEventListener('play', () => { pausaManual = false; });
+    reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) video.pause();
       else updatePlayback();
-    };
-    applyPreference();
-    reducedMotion.addEventListener('change', applyPreference);
+    });
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;

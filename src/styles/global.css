@@ -4,7 +4,7 @@
   --bg-alt: #111111;
   --surface: #1a1a1a;
   --border: #2d2d2d;
-  --border-strong: #4a4a4a;
+  --border-strong: #777;
   --text: #f2f2ea;
   --muted: #a3a3a3;
   --muted-dim: #aaa;
@@ -23,6 +23,23 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+.saltar {
+  position: fixed;
+  z-index: 100;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(10px + env(safe-area-inset-left));
+  padding: 14px 18px;
+  background: var(--acc);
+  color: var(--accInk);
+  font-weight: 800;
+}
+.saltar:not(:focus) { transform: translateY(calc(-100% - 20px - env(safe-area-inset-top))); }
+#contenido { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+#contenido:focus { outline: none; }
+main :focus-visible {
+  scroll-margin-block: calc(80px + env(safe-area-inset-top)) 84px;
 }
 
 main {

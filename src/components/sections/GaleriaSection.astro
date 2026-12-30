@@ -229,10 +229,7 @@ const items: Item[] = [
     border-radius: 3px;
     transition: border-color 180ms ease;
   }
-  .item:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: -3px;
-  }
+  .item { --focus-offset: -5px; }
   .item:hover {
     border-color: var(--acc);
   }

@@ -1,3 +1,11 @@
+/* Doble borde para mantener el foco visible también sobre fotos y botones verdes. */
+:is(a, button, input, textarea, select, iframe, video):focus-visible,
+.opcion:has(:focus-visible) {
+  outline: 3px solid var(--acc, var(--lime));
+  outline-offset: var(--focus-offset, 2px);
+  box-shadow: 0 0 0 2px #0b0b0b;
+}
+
 /* Las dos páginas siguen siendo documentos independientes. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

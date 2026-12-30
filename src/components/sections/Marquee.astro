@@ -1,5 +1,5 @@
 ---
-import { X } from '@lucide/astro';
+import { Pause, Play, X } from '@lucide/astro';
 const ITEMS = [
 	"PARK",
 	"STREET",
@@ -20,36 +20,73 @@ const ITEMS = [
 const COPIES = 3;
 ---
 
-<div class="cinta" aria-hidden="true">
-  <div class="pista">
-    {
-      Array.from({ length: COPIES }, () => (
-        <div class="fila">
-          {ITEMS.map((item) => (
-            <Fragment>
-              <span>{item}</span>
-              <span class="sep"><X size={16} aria-hidden="true" /></span>
-            </Fragment>
-          ))}
-        </div>
-      ))
-    }
+<div class="cinta">
+  <button type="button" hidden aria-label="Pausar cinta de trucos" aria-controls="trucos">
+    <Pause size={16} aria-hidden="true" />
+    <Play size={16} aria-hidden="true" />
+  </button>
+  <div class="ventana" aria-hidden="true">
+    <div class="pista" id="trucos">
+      {
+        Array.from({ length: COPIES }, () => (
+          <div class="fila">
+            {ITEMS.map((item) => (
+              <Fragment>
+                <span>{item}</span>
+                <span class="sep"><X size={16} aria-hidden="true" /></span>
+              </Fragment>
+            ))}
+          </div>
+        ))
+      }
+    </div>
   </div>
 </div>
 
+<script>
+  const control = document.querySelector<HTMLButtonElement>('.cinta button')!;
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    const pausada = control.toggleAttribute('data-pausada');
+    control.setAttribute('aria-label', pausada ? 'Reanudar cinta de trucos' : 'Pausar cinta de trucos');
+  });
+</script>
+
 <style>
+  button { display: none; }
   .cinta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     border-bottom: 1px solid var(--border);
     background: var(--bg);
     overflow: hidden;
-    padding: 14px 0;
+    min-height: 54px;
   }
+  .ventana { overflow: hidden; }
   .pista {
     display: flex;
     width: max-content;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .pista { animation: fl-marquee 42s linear infinite; }
+    button:not([hidden]) {
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-left: max(8px, env(safe-area-inset-left));
+      width: 44px;
+      height: 44px;
+      color: var(--acc);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    button { --focus-offset: -5px; }
+    button[data-pausada] :global(svg:first-child),
+    button:not([data-pausada]) :global(svg:last-child) { display: none; }
+    button:not([hidden]) + .ventana .pista { animation: fl-marquee 42s linear infinite; }
+    button[data-pausada] + .ventana .pista { animation-play-state: paused; }
   }
   .fila {
     display: flex;

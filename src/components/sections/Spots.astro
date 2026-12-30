@@ -120,11 +120,10 @@ const primero = spots[0];
   .ubicacion { color: var(--text); font: clamp(14px, 1.5vw, 18px)/1.4 var(--font-body); text-wrap: balance; }
   .accion { padding: 14px 18px; border: 1px solid var(--acc); font: 12px/1.2 var(--font-mono); }
   .cargar-mapa:hover .accion { background: var(--acc); color: var(--accInk); }
-  .cargar-mapa:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
+  .cargar-mapa:focus-visible { --focus-offset: -5px; }
   .mapa-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; }
   .preview-nombre { font: 32px/1 var(--font-display); }
   .ruta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; flex-shrink: 0; padding: 12px 14px; background: var(--acc); color: var(--accInk); text-decoration: none; font: 11px/1.2 var(--font-mono); }
-  .ruta:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   .cards {
     display: flex;
     flex-direction: column;
@@ -140,7 +139,6 @@ const primero = spots[0];
   }
   .card[aria-pressed="true"] { border-color: var(--acc); }
   .selector { display: block; width: 100%; color: var(--text); text-align: left; cursor: pointer; }
-  .selector:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
   .selector[aria-pressed="true"] .nombre { color: var(--acc); }
   .cabecera {
     display: flex;

@@ -121,7 +121,6 @@ strong, small { display: block; }
 strong { font: 26px/1 var(--font-display); }
 small { font-size: 12px; opacity: .78; margin-top: 3px; }
 
-.row:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 @media (hover: hover) {
   .row:first-child:hover { background: white; }
   .row:not(:first-child):hover { color: var(--lime); border-color: var(--lime); }
