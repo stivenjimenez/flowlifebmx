@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, ChevronDown } from '@lucide/astro';
 import retrato from '../../assets/profe/retrato.jpg';
 import salto from '../../assets/profe/salto.jpg';
 import park from '../../assets/profe/park.jpg';
@@ -29,13 +29,30 @@ import { ciudad, profe } from '../../data/site';
         <ArrowUpRight size={17} aria-hidden="true" />
       </a>
       <p>En primer lugar, soy una persona profundamente humana. Soy psicólogo, profesor y rider de BMX Freestyle desde hace 20 años, con experiencias en escenarios nacionales e internacionales que en conjunto con la formación académica me han permitido comprender el desarrollo de un rider desde sus primeros pasos hasta el nivel profesional.</p>
-      <p>Estas experiencias me llevaron a entender que el BMX es mucho más que hacer trucos: es una forma de expresarse, de ver el mundo y de vivir la vida. Por eso, en FlowLife buscamos ampliar la mirada sobre el entrenamiento y la competencia, valorando no solo los resultados, sino todo lo que se construye durante el proceso.</p>
+      <p id="profe-bio">Estas experiencias me llevaron a entender que el BMX es mucho más que hacer trucos: es una forma de expresarse, de ver el mundo y de vivir la vida. Por eso, en FlowLife buscamos ampliar la mirada sobre el entrenamiento y la competencia, valorando no solo los resultados, sino todo lo que se construye durante el proceso.</p>
+      <button class="leer-mas" type="button" aria-expanded="false" aria-controls="profe-bio" hidden>
+        <span>Leer más</span>
+        <ChevronDown size={17} aria-hidden="true" />
+      </button>
       <div class="tags">
         <span>PSICÓLOGO</span><span>PROFESOR</span><span>RIDER</span>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#profe .leer-mas');
+  if (toggle) {
+    const label = toggle.querySelector('span')!;
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(expand));
+      label.textContent = expand ? 'Leer menos' : 'Leer más';
+    });
+    toggle.hidden = false;
+  }
+</script>
 
 <style>
   section { border-bottom: 1px solid var(--border); }
@@ -66,7 +83,24 @@ import { ciudad, profe } from '../../data/site';
   .info p { max-width: 65ch; font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0 0 18px; text-wrap: pretty; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
   .tags span { border: 1px solid var(--border-strong); padding: 7px 10px; font: 11px var(--font-mono); color: var(--text); }
+  .leer-mas { display: none; }
   @media (max-width: 750px) {
+    .leer-mas:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      margin-top: -12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--acc);
+      font: 14px/1.5 var(--font-mono);
+      cursor: pointer;
+    }
+    #profe-bio:has(+ .leer-mas:not([hidden])[aria-expanded="false"]) { display: none; }
+    .leer-mas[aria-expanded="true"] :global(svg) { transform: rotate(180deg); }
+    .tags { margin-top: 16px; }
     .inner { grid-template-columns: minmax(0, 1fr); }
     .media { height: auto; min-height: 0; grid-template-rows: minmax(300px, 90vw) minmax(120px, 34vw); }
   }
