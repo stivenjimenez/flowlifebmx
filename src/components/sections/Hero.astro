@@ -22,6 +22,30 @@ import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
   </div>
 </section>
 
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#inicio video[autoplay]');
+  if (video && 'IntersectionObserver' in window) {
+    // Sin JavaScript se conserva el autoplay nativo.
+    video.autoplay = false;
+    let visible = false;
+    const updatePlayback = () => {
+      if (!visible || document.hidden) {
+        video.pause();
+      } else if (video.paused) {
+        // El navegador puede bloquear la reproducción automática.
+        video.play().catch(() => {});
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }, { rootMargin: '-64px 0px 0px 0px' }); // Descuenta el menú fijo.
+    observer.observe(video);
+    document.addEventListener('visibilitychange', updatePlayback);
+  }
+</script>
+
 <style>
   section {
     position: relative;

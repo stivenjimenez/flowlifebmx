@@ -1,4 +1,5 @@
 ---
+import Fonts from "../components/Fonts.astro";
 import Confetti from "../components/Confetti.astro";
 import { Image } from "astro:assets";
 import park from "../assets/profe/park.jpg";
@@ -36,7 +37,7 @@ const description = "Reserva tu clase de BMX freestyle con Sebas, descubre dónd
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/faviconflowlife.svg" />
-    <link rel="preload" href="/fonts/bebas/bebas.ttf" as="font" type="font/ttf" crossorigin />
+    <Fonts />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="es_CO" />

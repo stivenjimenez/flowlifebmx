@@ -1,16 +1,10 @@
-@font-face {
-  font-family: Bebas;
-  src: url(/fonts/bebas/bebas.ttf);
-  font-display: swap;
-}
-
 * { box-sizing: border-box; }
 
 body {
   --lime: #c6ff00;
   --ink: #0b0c0c;
   margin: 0;
-  font: 16px Arial, sans-serif;
+  font: 16px var(--font-body);
   background: var(--ink);
   color: white;
 }
@@ -43,7 +37,7 @@ header {
 
 h1 {
   margin: 0 0 0 1%;
-  font: normal 17cqw/0.9 Bebas, sans-serif;
+  font: normal 17cqw/0.9 var(--font-display);
   transform: skew(-8deg);
 }
 
@@ -53,7 +47,7 @@ em {
 }
 
 header p {
-  font: bold 12px monospace;
+  font: bold 12px var(--font-mono);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin: 8px 0 18px;
@@ -85,7 +79,7 @@ section { counter-reset: item; }
 .row::before {
   counter-increment: item;
   content: counter(item, decimal-leading-zero);
-  font: 21px Bebas, sans-serif;
+  font: 21px var(--font-display);
 }
 
 .row::before,
@@ -120,7 +114,7 @@ i img {
 }
 
 strong, small { display: block; }
-strong { font: 26px/1 Bebas, sans-serif; }
+strong { font: 26px/1 var(--font-display); }
 small { font-size: 12px; opacity: .78; margin-top: 3px; }
 
 .row:focus-visible { outline: 2px solid white; outline-offset: 3px; }
