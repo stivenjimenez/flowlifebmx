@@ -1,0 +1,111 @@
+---
+import { getImage, Image } from "astro:assets";
+import park from "../assets/profe/park.jpg";
+import salto from "../assets/profe/salto.jpg";
+import retrato from "../assets/profe/retrato.jpg";
+import LinkIcon from "../components/LinkIcon.astro";
+import { podcast } from "../data/podcast";
+import { facebookUrl, instagramUrl, profe, seo, whatsappUrl, youtubeUrl } from "../data/site";
+import "../styles/links.css";
+
+const looks = ["Volt", "Pista", "Bloques", "Aire", "Crew", "Sesión"].map((name, index) => ({
+  name,
+  id: name.toLowerCase().replace("ó", "o"),
+  number: String(index + 1).padStart(2, "0"),
+}));
+
+const links = [
+  ["chat", "Reservar clase", "WhatsApp", whatsappUrl + "?text=" + encodeURIComponent("Hola Flow Life, quiero reservar una clase de BMX.")],
+  ["web", "Sitio web", "Clases y precios", "/"],
+  ["ig", "Instagram", "Flow Life BMX", instagramUrl],
+  ["yt", "YouTube", "Videos de Flow Life", youtubeUrl],
+  ["portrait", profe.nombre, "Instagram del profe", `https://www.instagram.com/${profe.instagram}/`],
+  ["fb", "Facebook", "Flow Life BMX", facebookUrl],
+  ["pin", "Dónde rodamos", "Skateparks de Medellín", "/#spots"],
+  ["podcast", podcast.nombre, "Historias del BMX local", podcast.canal],
+  ["gallery", "Galería", "Fotos de la comunidad", "/#galeria"],
+] as const;
+
+const [parkImage, saltoImage] = await Promise.all(
+  [park, salto].map(src => getImage({ src, width: 1100, format: "webp", quality: 80 }))
+);
+const canonical = new URL("/links", Astro.site);
+const title = "Flow Life BMX · Enlaces";
+const description = "Encuentra las clases, redes y videos de Flow Life BMX en Medellín. Elige tu diseño favorito y cuéntanos qué cambiarías.";
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/faviconflowlife.svg" />
+    <link rel="preload" href="/fonts/bebas/bebas.ttf" as="font" type="font/ttf" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(seo.ogImage, Astro.site)} />
+  </head>
+  <body data-look="volt">
+    <aside aria-label="Comparar diseños">
+      <nav aria-label="Elegir diseño">
+        {looks.map(({ id, number, name }) => (
+          <a href={`#${id}`}>{number} <span>{name}</span></a>
+        ))}
+      </nav>
+      <div class="feedback">
+        <span>¿Cuál te gusta más?</span>
+        <a href={whatsappUrl} id="feedback">Opina por WhatsApp</a>
+      </div>
+    </aside>
+    <script is:inline>
+      // Resolve the shared design before the browser requests its background.
+      const options = Array.from(document.querySelectorAll("nav a"));
+      const feedback = document.getElementById("feedback");
+      const whatsapp = feedback.href;
+      function selectDesign() {
+        const current = options.find(option => option.hash === location.hash) || options[0];
+        const label = current.textContent.trim();
+        document.body.dataset.look = current.hash.slice(1);
+        document.title = label + " · Flow Life BMX";
+        for (const option of options) {
+          option.setAttribute("aria-current", String(option === current));
+        }
+        const message = "Hola, Flow Life. Estoy viendo el diseño " + label + ". Mi opinión es ";
+        feedback.href = whatsapp + "?text=" + encodeURIComponent(message);
+      }
+      selectDesign();
+      window.addEventListener("hashchange", () => {
+        selectDesign();
+        window.scrollTo(0, 0);
+      });
+    </script>
+    <main>
+      <header>
+        <div class="photo" style={{ "--park": `url(${parkImage.src})`, "--salto": `url(${saltoImage.src})` }}></div>
+        <img class="logo" src="/logo_bmx_vector.svg" alt="" width="84" height="84" />
+        <div class="title">
+          <h1>Flow Life <em>BMX</em></h1>
+          <p>Freestyle <b aria-hidden="true">✦</b> Medellín, CO</p>
+        </div>
+      </header>
+      <section aria-label="Enlaces de Flow Life BMX">
+        {links.map(([icon, label, detail, href]) => (
+          <a class="row" href={href} data-astro-prefetch={href.startsWith("/") ? "viewport" : undefined}>
+            <i>
+              {icon === "portrait" ? (
+                <Image src={retrato} width={32} height={32} densities={[1, 2]} alt="" />
+              ) : icon === "podcast" ? (
+                <img src={podcast.logo} width="32" height="32" loading="lazy" alt="" />
+              ) : <LinkIcon name={icon} />}
+            </i>
+            <div><strong>{label}</strong><small>{detail}</small></div>
+            <LinkIcon name="arrow" />
+          </a>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>

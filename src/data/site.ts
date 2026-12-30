@@ -18,16 +18,21 @@ export const navLinks: NavLink[] = [
 export const whatsappNumber = "573216477575";
 export const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
 
+export const instagramUrl = "https://www.instagram.com/flowlifebm/";
+export const youtubeUrl = "https://www.youtube.com/@Flowlifebm";
+export const facebookUrl = "https://www.facebook.com/flowlifebmx";
+
 export const socialLinks = [
 	{
-		href: "https://www.instagram.com/flowlifebm/",
+		href: instagramUrl,
 		label: "Instagram — @flowlife.bmx",
 	},
 	// { href: "#", label: "TikTok — @flowlife.bmx" },
 	{
-		href: "https://www.youtube.com/@Flowlifebm",
+		href: youtubeUrl,
 		label: "YouTube — Flow Life BMX",
 	},
+	{ href: facebookUrl, label: "Facebook — Flow Life BMX" },
 	// { href: "mailto:hola@flowlife.bmx", label: "hola@flowlife.bmx" },
 ];
 
