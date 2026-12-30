@@ -17,6 +17,7 @@ import ContactForm from "../forms/ContactForm.astro";
     <div>
       {whatsappUrl && <a href={whatsappUrl} class="whatsapp">Escribir por WhatsApp <ArrowRight class="fl-arrow" size="1.15em" aria-hidden="true" /></a>}
       <div class="sociales">
+        <a href="/links" data-astro-prefetch="hover"><ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /> Todos los enlaces</a>
         {socialLinks.map((social) => <a target="_blank" href={social.href}><ArrowUpRight class="fl-arrow" size="1.15em" aria-hidden="true" /> {social.label}</a>)}
       </div>
     </div>

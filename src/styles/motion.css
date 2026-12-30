@@ -1,0 +1,58 @@
+/* Las dos páginas siguen siendo documentos independientes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+  }
+
+  .header .logoMarca, body > main > header > .logo {
+    view-transition-name: flow-life;
+  }
+  ::view-transition-group(flow-life) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(.2,.75,.25,1);
+  }
+
+  :where(a, button, .opcion, #precios .card) {
+    transition: scale 150ms ease-out, color 160ms, background-color 160ms, border-color 160ms;
+  }
+  :where(a, button, .opcion):active {
+    scale: .97;
+  }
+  :is(.row > svg, .fl-arrow) {
+    transition: translate 180ms ease-out;
+  }
+  @media (hover: hover) {
+    .row:hover > svg, :is(a, button):hover .fl-arrow {
+      translate: 2px -2px;
+    }
+    #precios .card:hover {
+      border-color: var(--acc);
+    }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    #profe .foto, main section:not(#inicio) .fl-title, #precios .grid, #contacto .tarjeta {
+      animation-name: fl-aparecer;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes fl-aparecer {
+  from { opacity: .45; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto; }
+}
+
+h1, h2, h3 { text-wrap: balance; }

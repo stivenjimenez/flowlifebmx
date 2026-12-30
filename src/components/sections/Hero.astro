@@ -28,15 +28,24 @@ import { heroVideo } from '../../data/videos';
   const video = document.querySelector<HTMLVideoElement>('#inicio video');
   if (video && 'IntersectionObserver' in window) {
     // El póster se carga primero. El MP4 se solicita al entrar en pantalla.
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     const updatePlayback = () => {
       if (!visible || document.hidden) {
         video.pause();
-      } else if (video.paused) {
+      } else if (!reducedMotion.matches && video.paused) {
         // El navegador puede bloquear la reproducción automática.
         video.play().catch(() => {});
       }
     };
+
+    const applyPreference = () => {
+      video.controls = reducedMotion.matches;
+      if (reducedMotion.matches) video.pause();
+      else updatePlayback();
+    };
+    applyPreference();
+    reducedMotion.addEventListener('change', applyPreference);
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;

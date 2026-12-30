@@ -57,7 +57,9 @@ const fotos = [
         <ArrowUpRight size={17} aria-hidden="true" />
       </a>
       <p>En primer lugar, soy una persona profundamente humana. Soy psicólogo, profesor y rider de BMX Freestyle desde hace 20 años, con experiencias en escenarios nacionales e internacionales que en conjunto con la formación académica me han permitido comprender el desarrollo de un rider desde sus primeros pasos hasta el nivel profesional.</p>
-      <p id="profe-bio">Estas experiencias me llevaron a entender que el BMX es mucho más que hacer trucos: es una forma de expresarse, de ver el mundo y de vivir la vida. Por eso, en FlowLife buscamos ampliar la mirada sobre el entrenamiento y la competencia, valorando no solo los resultados, sino todo lo que se construye durante el proceso.</p>
+      <div id="profe-bio">
+        <p>Estas experiencias me llevaron a entender que el BMX es mucho más que hacer trucos: es una forma de expresarse, de ver el mundo y de vivir la vida. Por eso, en FlowLife buscamos ampliar la mirada sobre el entrenamiento y la competencia, valorando no solo los resultados, sino todo lo que se construye durante el proceso.</p>
+      </div>
       <button class="leer-mas" type="button" aria-expanded="false" aria-controls="profe-bio" hidden>
         <span>Leer más</span>
         <ChevronDown size={17} aria-hidden="true" />
@@ -75,6 +77,7 @@ const fotos = [
     const label = toggle.querySelector('span')!;
     toggle.addEventListener('click', () => {
       const expand = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.dataset.interactivo = '';
       toggle.setAttribute('aria-expanded', String(expand));
       label.textContent = expand ? 'Leer menos' : 'Leer más';
     });
@@ -126,7 +129,21 @@ const fotos = [
       font: 14px/1.5 var(--font-mono);
       cursor: pointer;
     }
-    #profe-bio:has(+ .leer-mas:not([hidden])[aria-expanded="false"]) { display: none; }
+    #profe-bio { display: grid; grid-template-rows: 1fr; }
+    #profe-bio p { min-height: 0; overflow: hidden; }
+    #profe-bio:has(+ .leer-mas:not([hidden])[aria-expanded="false"]) {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #profe-bio:has(+ .leer-mas[aria-expanded="false"]:not([hidden])) p { margin-bottom: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      #profe-bio:has(+ [data-interactivo]) {
+        transition: grid-template-rows 320ms ease, opacity 230ms, visibility 320ms;
+      }
+      #profe-bio:has(+ [data-interactivo]) p { transition: margin-bottom 320ms ease; }
+      .leer-mas :global(svg) { transition: transform 250ms ease; }
+    }
     .leer-mas[aria-expanded="true"] :global(svg) { transform: rotate(180deg); }
     .tags { margin-top: 16px; }
     .inner { grid-template-columns: minmax(0, 1fr); }

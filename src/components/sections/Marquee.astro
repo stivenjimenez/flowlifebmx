@@ -47,8 +47,9 @@ const COPIES = 3;
   .pista {
     display: flex;
     width: max-content;
-    animation: fl-marquee 42s linear infinite;
-    will-change: transform;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pista { animation: fl-marquee 42s linear infinite; }
   }
   .fila {
     display: flex;

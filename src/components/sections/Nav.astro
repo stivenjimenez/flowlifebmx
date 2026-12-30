@@ -3,6 +3,7 @@ import { Menu, X } from '@lucide/astro';
 import { navLinks } from "../../data/site";
 ---
 
+<div class="inicio-pagina" aria-hidden="true"></div>
 <header class="header">
     <div class="inner">
         <a href="#inicio" class="logo">
@@ -56,6 +57,14 @@ import { navLinks } from "../../data/site";
 </dialog>
 
 <script>
+    const cabecera = document.querySelector("header.header")!;
+    const inicio = document.querySelector(".inicio-pagina")!;
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+            cabecera.classList.toggle("desplazada", !entry.isIntersecting);
+        }).observe(inicio);
+    }
+
     const boton = document.querySelector<HTMLButtonElement>("#menu-toggle")!;
     const menu = document.querySelector<HTMLDialogElement>("#menu-movil")!;
     const opciones = menu.querySelector("nav")!;
@@ -80,6 +89,21 @@ import { navLinks } from "../../data/site";
     :global(html:has(#menu-movil[open])) {
         overflow: hidden;
         overscroll-behavior: none;
+    }
+    .inicio-pagina {
+        position: absolute;
+        top: 0;
+        width: 1px;
+        height: 16px;
+        pointer-events: none;
+    }
+    .header.desplazada {
+        background: rgba(11, 11, 11, .97);
+        border-bottom-color: rgba(198, 255, 0, .32);
+        box-shadow: 0 6px 20px #0005;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .header { transition: background-color 220ms, border-color 220ms, box-shadow 220ms; }
     }
     .header, .menuMovil {
         --margen: 24px;

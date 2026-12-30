@@ -88,12 +88,17 @@ const items: Item[] = [
   let tocando = false;
   let temporizador: number | undefined;
 
+  const movil = matchMedia('(max-width: 600px)');
+
   function mover(sentido: number) {
     const fin = pista.scrollWidth - pista.clientWidth;
     const posicion = pista.scrollLeft;
-    const puntos = Array.from(pista.children, item =>
-      item.getBoundingClientRect().left - pista.getBoundingClientRect().left + posicion
-    );
+    const marco = pista.getBoundingClientRect();
+    const puntos = Array.from(pista.children, item => {
+      const rect = item.getBoundingClientRect();
+      const ajuste = movil.matches ? (marco.width - rect.width) / 2 : 0;
+      return rect.left - marco.left + posicion - ajuste;
+    });
     const destino = sentido > 0
       ? posicion >= fin - 1 ? 0 : puntos.find(x => x > posicion + 1) ?? fin
       : posicion <= 1 ? fin : puntos.reverse().find(x => x < posicion - 1) ?? 0;
@@ -134,7 +139,7 @@ const items: Item[] = [
     if (destino instanceof HTMLAnchorElement) {
       evento.preventDefault();
       destino.focus({ preventScroll: true });
-      destino.scrollIntoView({ block: 'nearest', inline: 'start' });
+      destino.scrollIntoView({ block: 'nearest', inline: movil.matches ? 'center' : 'start' });
     }
   });
   function registrarToque(evento: TouchEvent) {
@@ -272,9 +277,44 @@ const items: Item[] = [
   }
   @media (max-width: 600px) {
     .pista { gap: 10px; }
+    .item { scroll-snap-align: center; }
+    .item.horizontal { max-width: 100%; }
+  }
+  /* Con JavaScript se mantiene la pausa y el avance circular por tarjeta.
+     Sin él, ofrecer los controles del navegador cuando estén disponibles. */
+  @media (scripting: none) {
+    .controles { display: none; }
+    .pista { scrollbar-width: auto; }
+    @supports selector(::scroll-button(right)) {
+      .fl-inner { position: relative; }
+      .encabezado { min-height: 48px; padding-right: 112px; }
+      .pista { content-visibility: visible; }
+      .pista::scroll-button(*) {
+        position: absolute;
+        top: clamp(36px, 5vw, 64px);
+        width: 48px;
+        height: 48px;
+        color: var(--text);
+        font-size: 22px;
+        border: 1px solid var(--border-strong);
+        border-radius: 50%;
+        background: var(--bg-alt);
+        cursor: pointer;
+      }
+      .pista::scroll-button(left) {
+        content: '←' / 'Anterior';
+        right: calc(clamp(16px, 4vw, 24px) + 56px);
+      }
+      .pista::scroll-button(right) {
+        content: '→' / 'Siguiente';
+        right: clamp(16px, 4vw, 24px);
+      }
+      .pista::scroll-button(*):disabled { opacity: .4; cursor: default; }
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .pista { scroll-behavior: auto; }
+    .item:hover .miniatura { transform: none; }
     .item,
     .miniatura {
       transition: none;
