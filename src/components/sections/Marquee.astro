@@ -1,5 +1,5 @@
 ---
-import { Pause, Play, X } from '@lucide/astro';
+import { Pause, Play } from '@lucide/astro';
 const ITEMS = [
 	"PARK",
 	"STREET",
@@ -31,10 +31,7 @@ const COPIES = 3;
         Array.from({ length: COPIES }, () => (
           <div class="fila">
             {ITEMS.map((item) => (
-              <Fragment>
-                <span>{item}</span>
-                <span class="sep"><X size={16} aria-hidden="true" /></span>
-              </Fragment>
+              <span>{item}</span>
             ))}
           </div>
         ))
@@ -99,9 +96,13 @@ const COPIES = 3;
     color: var(--muted-dim);
     white-space: nowrap;
   }
-  .sep {
-    color: var(--acc);
-    display: flex;
-    align-items: center;
+  .fila span { display: flex; align-items: center; gap: 36px; }
+  .fila span::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(var(--acc) 0 0) center / 12px 1.5px no-repeat,
+                linear-gradient(var(--acc) 0 0) center / 1.5px 12px no-repeat;
+    transform: rotate(45deg);
   }
 </style>

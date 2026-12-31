@@ -17,7 +17,7 @@ import { heroVideo } from '../data/videos';
 ---
 
 <Layout>
-  {heroVideo.poster && <link slot="head" rel="preload" as="image" href={heroVideo.poster} type="image/webp" fetchpriority="high" />}
+  {heroVideo.poster && <link slot="head" rel="preload" as="image" media="(min-width: 860px)" href={heroVideo.poster} type="image/webp" fetchpriority="high" />}
   <a href="#contenido" class="saltar">Saltar al contenido principal</a>
   <Nav />
   <main id="contenido" tabindex="-1">

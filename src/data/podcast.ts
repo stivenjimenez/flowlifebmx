@@ -1,3 +1,5 @@
+import logo from '../assets/ruedelo-logo.jpg';
+
 export interface Credito {
   nombre: string;
   propia?: boolean; // marca de la casa: se resalta con el acento
@@ -17,7 +19,7 @@ export interface Episodio {
 
 export const podcast = {
   nombre: 'Ruedelo Podcast',
-  logo: '/ruedelo-logo.jpg',
+  logo,
   canal: 'https://www.youtube.com/@Ruedelo_Podcast',
   capitulos: 'https://www.youtube.com/@Ruedelo_Podcast/videos',
   descripcion: [

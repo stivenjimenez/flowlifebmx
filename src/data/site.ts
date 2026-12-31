@@ -25,7 +25,7 @@ export const facebookUrl = "https://www.facebook.com/flowlifebmx";
 export const socialLinks = [
 	{
 		href: instagramUrl,
-		label: "Instagram — @flowlife.bmx",
+		label: "Instagram — Flow Life BMX",
 	},
 	// { href: "#", label: "TikTok — @flowlife.bmx" },
 	{
@@ -48,7 +48,7 @@ export const profe = {
 export const seo = {
 	title: "Clases de BMX Freestyle en Medellín | Flow Life BMX",
 	description:
-		"Clases de BMX freestyle en Medellín, individuales y grupales, con un profe con 20 años de experiencia. Técnica, confianza y progresión en los mejores skateparks de la ciudad.",
+		"Aprende BMX freestyle en Medellín con Sebastián Gómez, rider con 20 años de experiencia. Consulta precios, elige una clase individual o grupal y reserva.",
 	ogImage: "/og-image.jpg",
 	ogImageAlt: "Flow Life BMX: clases de BMX freestyle en Medellín",
 };

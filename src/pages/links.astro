@@ -31,8 +31,8 @@ const photoAvif = await getImage({ src: park, widths: photoWidths, sizes: photoS
 const canonical = new URL("/links", Astro.site);
 const imageUrl = new URL("/og-links.jpg", Astro.site);
 const imageAlt = "Flow Life BMX · Rider de BMX en pleno salto frente a los árboles en Medellín";
-const title = "Flow Life BMX | Clases y comunidad en Medellín";
-const description = "Reserva tu clase de BMX freestyle con Sebas, descubre dónde rodamos y síguenos en redes.";
+const title = "Flow Life BMX | Reservas, redes y videos en Medellín";
+const description = "Reserva una clase de BMX freestyle con Sebas en Medellín, encuentra los skateparks y sigue a Flow Life BMX en Instagram, YouTube y Facebook.";
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -44,6 +44,7 @@ const description = "Reserva tu clase de BMX freestyle con Sebas, descubre dónd
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/faviconflowlife.svg" />
     <Fonts />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={photoAvif.srcSet.attribute} imagesizes={photoSizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="es_CO" />
@@ -89,7 +90,7 @@ const description = "Reserva tu clase de BMX freestyle con Sebas, descubre dónd
               {icon === "portrait" ? (
                 <Image src={retrato} width={32} height={32} densities={[1, 2]} alt="" />
               ) : icon === "podcast" ? (
-                <img src={podcast.logo} width="32" height="32" loading="lazy" alt="" />
+                <Image src={podcast.logo} width={32} height={32} densities={[1, 2]} format="webp" alt="" />
               ) : <LinkIcon name={icon} />}
             </i>
             <div><strong>{label}</strong><small>{detail}</small></div>

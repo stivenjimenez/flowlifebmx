@@ -51,7 +51,7 @@ em {
 }
 
 header p {
-  font: bold 12px var(--font-mono);
+  font: bold 12px/1.5 var(--font-mono);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin: 8px 0 18px;
@@ -119,7 +119,7 @@ i img {
 
 strong, small { display: block; }
 strong { font: 26px/1 var(--font-display); }
-small { font-size: 12px; opacity: .78; margin-top: 3px; }
+small { font-size: 12px; line-height: 1.5; opacity: .78; margin-top: 3px; }
 
 @media (hover: hover) {
   .row:first-child:hover { background: white; }

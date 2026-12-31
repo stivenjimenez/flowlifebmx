@@ -1,14 +1,14 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, Pause, Play } from '@lucide/astro';
 import { heroVideo } from '../../data/videos';
 ---
 
 <section id="inicio">
   <div class="inner">
     <div class="contenido">
-      <div class="fl-kicker kicker">CLASES · SPOTS · COMUNIDAD</div>
+      <div class="fl-kicker kicker">CLASES DE BMX · MEDELLÍN</div>
       <h1>Aprende BMX Freestyle con alguien que <span class="acento">rueda contigo desde el primer día.</span></h1>
-      <p>Entrena con una metodología profesional en un ambiente cercano, donde cada sesión te ayuda a ganar confianza, desarrollar tu técnica y construir un estilo propio.</p>
+      <p>Entrena con Sebastián Gómez en los skateparks de Medellín. Elige <a href="#precios">clases individuales o grupales</a> para ganar confianza, mejorar tu técnica y encontrar tu estilo.</p>
       <div class="ctas">
         {/* <a href="#agenda" class="btnAcc">Ver agenda</a> */}
         <a href="#contacto" class="btnGhost">Reservar clase</a>
@@ -20,13 +20,36 @@ import { heroVideo } from '../../data/videos';
         <source src={heroVideo.mobile} media="(max-width: 859px)" type="video/mp4" />
         <source src={heroVideo.src} type="video/mp4" />
       </video>
+      <button class="video-toggle" type="button" hidden aria-label="Reproducir video">
+        <Play aria-hidden="true" size={24} />
+        <Pause aria-hidden="true" size={24} />
+      </button>
     </div>
   </div>
 </section>
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('#inicio video');
-  if (video && 'IntersectionObserver' in window) {
+  const toggle = document.querySelector<HTMLButtonElement>('#inicio .video-toggle');
+  if (video && toggle && 'IntersectionObserver' in window) {
+    const mobile = matchMedia('(max-width: 859px)');
+    const syncControls = () => {
+      video.controls = !mobile.matches;
+      toggle.hidden = !mobile.matches;
+    };
+    const syncButton = () => {
+      toggle.toggleAttribute('data-playing', !video.paused);
+      toggle.setAttribute('aria-label', video.paused ? 'Reproducir video' : 'Pausar video');
+    };
+    syncControls();
+    mobile.addEventListener('change', syncControls);
+    video.addEventListener('play', syncButton);
+    video.addEventListener('pause', syncButton);
+    toggle.addEventListener('click', () => {
+      if (video.paused) video.play().catch(syncButton);
+      else video.pause();
+    });
+
     // El póster se carga primero. El MP4 se solicita al entrar en pantalla.
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
@@ -95,6 +118,8 @@ import { heroVideo } from '../../data/videos';
     max-width: 520px;
     margin: 0 0 32px;
   }
+  p a { color: inherit; text-underline-offset: 3px; }
+  p a:hover { color: var(--acc); }
   .ctas {
     display: flex;
     flex-wrap: wrap;
@@ -161,10 +186,32 @@ import { heroVideo } from '../../data/videos';
       grid-template-columns: minmax(0, 1fr);
     }
     .media {
-      padding-bottom: clamp(40px, 6vw, 72px);
+      position: relative;
+      --video-height: 420px;
     }
-    .media video {
-      height: 420px;
+    .media video { height: var(--video-height); }
+    .video-toggle:not([hidden]) {
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--video-height);
+      display: grid;
+      place-items: center;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      --focus-offset: -4px;
     }
+    .video-toggle :global(svg) {
+      width: 48px;
+      height: 48px;
+      padding: 12px;
+      border-radius: 50%;
+      background: #000a;
+    }
+    .video-toggle[data-playing] :global(svg:first-child),
+    .video-toggle:not([data-playing]) :global(svg:last-child),
+    .video-toggle[data-playing]:not(:focus-visible) :global(svg) { display: none; }
   }
 </style>
